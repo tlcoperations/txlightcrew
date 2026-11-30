@@ -372,6 +372,16 @@ a:focus-visible {
   .nav-item--dropdown:hover .dropdown-menu,
   .nav-item--dropdown:focus-within .dropdown-menu { display: block; }
 
+  /* Invisible bridge across the gap so the dropdown stays open on hover */
+  .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: calc(.5rem + 2px);
+  }
+
   .nav-cta { margin-top: 0; margin-left: .75rem; }
 }
 
