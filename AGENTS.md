@@ -28,6 +28,7 @@ No test or lint scripts are defined.
 
 ## Structure
 - `src/index.njk`: homepage
+- `src/commercial-christmas-lighting.njk`: commercial and HOA page (`/commercial-christmas-lighting/`, same URL as the old site); photos in `src/images/commercial/`
 - `src/_layouts/base.njk`: base layout, includes inlined critical CSS
 - `src/_includes/`: header, footer, quote modal
 - `src/css/main.css`: full stylesheet
@@ -52,8 +53,11 @@ No test or lint scripts are defined.
 - Render's filesystem is case-sensitive: match filename case exactly.
 
 ## Known gaps (as of 2026-11-29)
-- `src/` has only the homepage. The header, footer and modal link to pages such as `/services/`, `/bcs/` and `/contact/` that have no source file here.
+- `src/` has only the homepage and the commercial page. The header, footer and modal link to pages such as `/services/`, `/bcs/` and `/contact/` that have no source file here.
 - `package-lock.json` is listed in `.gitignore`.
+
+- Contact details follow the live site: phone 979-436-4278 and 12850 Old Wellborn Rd, College Station, TX 77845 on every page; email addresses vary by page, so copy them from the matching live page.
+- The commercial page's stats differ from the homepage; confirm which are current.
 
 ## Secrets
 Never put passwords, API keys or tokens in this file or the repo.
