@@ -48,7 +48,7 @@ Render.com settings:
 - **JS** is deferred — never blocks parsing
 - **Hero image** uses `fetchpriority="high"` for LCP optimization
 - **Below-fold images** use `loading="lazy" decoding="async"`
-- **No external CDN resources** (all CSS/JS/fonts are local)
+- **No external CDN resources** (all CSS/JS/fonts are local; Figtree and PT Sans are in `src/css/fonts/`)
 - **Animations respect** `prefers-reduced-motion`
 
 ## WCAG 2.1 AA Compliance
