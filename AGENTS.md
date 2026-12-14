@@ -10,12 +10,12 @@ Shared notes for people and AI agents. Update this file when commands, structure
 - Eleventy 3 (`@11ty/eleventy`), Node 18 or later
 - Nunjucks templates, plain CSS, vanilla JavaScript
 - Quote requests link to Jobber client hubs (`src/_includes/quote-modal.njk`)
-- Hosted on Render.com
+- Hosting planned on Render.com (not connected yet)
 
 ## Locations
 - Local folder (Jeremy's Mac): `/Users/jeremytarpley/Documents/Github/txlightcrew`
 - GitHub: https://github.com/tlcoperations/txlightcrew
-- Deployed URL: https://txlightcrew.onrender.com/
+- Render URL: https://txlightcrew.onrender.com/ (not connected to this repo yet)
 - `package.json` still uses the name `txlightcrew-11ty`. A separate local folder with that name also exists; it is not the one described here.
 
 ## Commands
@@ -39,10 +39,8 @@ No test or lint scripts are defined.
 - `_site/`: build output. Do not edit.
 
 ## Deployment
-- Pushing to the `main` branch auto-deploys on Render.
-- Build command: `npm install; npm run build`
-- Publish directory: `_site`
-- Source: README.md. Check the Render dashboard if a deploy behaves differently.
+- As of 2026-12-13, this repo (tlcoperations/txlightcrew) is not connected to Render or the production site. Pushing does not deploy anything.
+- Intended Render settings once connected: build command `npm install; npm run build`, publish directory `_site` (from README.md).
 
 ## Conventions
 - Mobile-first. Desktop navigation styles start at 900px.
