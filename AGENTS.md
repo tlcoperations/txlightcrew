@@ -57,7 +57,7 @@ No test or lint scripts are defined.
 - `src/404.njk` builds `/404.html` (see "SEO work in progress").
 - `src/robots.njk` builds `/robots.txt`, which allows everything and points to the sitemap.
 - `src/llms.njk` builds `/llms.txt` (summary and page links for AI tools). It is hand-written, so update it when pages are added, removed or renamed, or when phone numbers or service areas change.
-- `src/redirects.njk` + `src/_data/redirects.json`: each `{ "from", "to" }` entry builds an HTML page at the old URL with an instant meta refresh, a canonical link to the new URL and `noindex`. Works on any static host. When you move a page, change its `permalink` and add an entry here. (Hosts' own 301 rules, e.g. a Cloudflare `_redirects` file, could be added later, but the build must not rely on them.)
+- `src/redirects.njk` + `src/_data/redirects.json`: each `{ "from", "to" }` entry builds an HTML page at the old URL with an instant meta refresh, a canonical link to the new URL and `noindex`. Works on any static host. When you move a page, change its `permalink` and add an entry here. `src/_redirects` adds real 301s for Cloudflare Pages (same entries, copied to `_site/`). When you add a redirect, add it to both files; the build must not rely on `_redirects` alone.
 - `src/_headers` is copied to `_site/` for Cloudflare Pages (security headers and cache times: CSS/JS 1 hour, images 1 week, fonts 1 year). Other hosts ignore it.
 - `src/.nojekyll` is copied to `_site/` so GitHub Pages serves the build without Jekyll processing; other hosts ignore it.
 - These three templates set `eleventyExcludeFromCollections: true`, so they never appear in the sitemap.
@@ -118,7 +118,7 @@ These came out of the AEO/AI-search review. Each needs a business decision or fa
 - Homepage images are WebP in `src/images/home/` (shared with the area and commercial pages). Keep existing `width`/`height` attributes; the CSS crops to them.
 
 ### Still open
-- Old live URLs with no page on the new site: `/professional-christmas-light-installation-in-college-station-tx/` (indexed; redirect to the BCS page), `/free-quote/` (build or redirect). Add entries to `src/_data/redirects.json` once Jeremy decides. (`/privacy/` and `/terms/`: decided to drop the links, see Structure.)
+- Old live URLs with no page on the new site: `/professional-christmas-light-installation-in-college-station-tx/` redirects to the BCS page and `/free-quote/` to `/contact-us/` (added 2026-12-19, in `redirects.json` and `_redirects`; Jeremy can change the targets). (`/privacy/` and `/terms/`: decided to drop the links, see Structure.)
 - Header check: the new "Light Options" item makes the desktop nav seven items. `main.css` tightens its spacing from 900 to 1179px, but nobody has looked at it in a browser at those widths. Check before launch.
 - After launch, point each Google Business Profile's website link at its own area page.
 

@@ -9,6 +9,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/.nojekyll");
   // Cloudflare Pages: response headers (other hosts ignore this file)
   eleventyConfig.addPassthroughCopy("src/_headers");
+  // Cloudflare Pages: real 301 redirects (other hosts ignore this file)
+  eleventyConfig.addPassthroughCopy("src/_redirects");
 
   // Every page's date (used for <lastmod> in sitemap.xml) comes from its
   // last git commit. Builds need full git history (not a shallow clone).
