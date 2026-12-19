@@ -56,6 +56,7 @@ No test or lint scripts are defined.
 - No external CDN resources.
 - Keep CSS and JS from blocking rendering; lazy-load below-fold images.
 - Some styles are duplicated in the critical CSS in `base.njk`. Check both places when changing above-the-fold styles.
+- The quote modal is sized to open without a scrollbar from 1920x1080 down to 360x640 (two-column options from 700px wide; the intro sentence hides below 700px tall). Re-check those sizes if you add an area to `quote-modal.njk`.
 - Render's filesystem is case-sensitive: match filename case exactly.
 
 ## Known gaps (as of 2026-11-29)
