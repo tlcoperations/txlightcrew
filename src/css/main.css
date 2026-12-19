@@ -1557,6 +1557,15 @@ a:focus-visible {
 .options__combined img { aspect-ratio: 10 / 7; }
 .options__phones a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
+/* === PROJECTS PAGE (/projects/) === */
+.projects__intro { max-width: 780px; margin-bottom: 2.5rem; }
+.projects__intro .section-lead { max-width: none; margin-bottom: 1rem; }
+.projects__intro a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.projects__intro + .section-eyebrow + .section-title { margin-bottom: 1.5rem; }
+@media (min-width: 900px) {
+  .showcase--projects { grid-template-columns: repeat(4, 1fr); }
+}
+
 /* === PHOTO LIGHTBOX (data-lightbox galleries; built by main.js) === */
 .lightbox-trigger {
   display: block;
