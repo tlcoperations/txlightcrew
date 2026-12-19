@@ -5,6 +5,16 @@ title: "Christmas Light Installation Bryan-College Station | TLC"
 description: "Professional Christmas light installation across Bryan-College Station and the Brazos Valley. Local firefighters hang, maintain and take down your lights. Get a free quote."
 canonical: "https://texaslightcrew.com/professional-christmas-light-installation-in-bryan-college-station-tx/"
 preloadImage: "/images/home1.jpg"
+contact:
+  id: area-contact
+  lead: "Contact Texas Light Crew for Your Professional Christmas Light Installation in College Station."
+  items:
+    - email: "bcssales@texaslightcrew.com"
+      label: "Bryan / College Station"
+    - phone: "979-436-4278"
+      label: "Call or text us"
+  ctaText: "Request a free quote for your home or business in Bryan, College Station or the Brazos Valley."
+bookingNote: true
 ---
 
 <script type="application/ld+json">
@@ -183,13 +193,13 @@ preloadImage: "/images/home1.jpg"
     <div class="area-info__inner reveal">
       <span class="section-eyebrow">Local Crew</span>
       <h2 class="section-title" id="crew-title">Your Bryan-College Station Christmas light crew</h2>
-      <p class="body-copy">Texas Light Crew started in the Brazos Valley 11 years ago, and our home base is still here at our shop on Old Wellborn Road in College Station. The crews who hang your lights are local firefighters and first responders.</p>
+      <p class="body-copy">Texas Light Crew started in the Brazos Valley {{ stats.years.number }} years ago, and our home base is still here at our shop on Old Wellborn Road in College Station. The crews who hang your lights are local firefighters and first responders.</p>
       <h3>Neighborhoods we light</h3>
       <p class="body-copy">We&rsquo;ve decorated hundreds of homes across Bryan and College Station, including Mission Ranch, Castlegate II, Pebble Creek, Williams Creek, Greens Prairie Reserve, The Traditions, Oakmont and Rudder Pointe. We also serve Navasota, Brenham and all of Brazos and Robertson counties.</p>
       <h3>Trusted by our cities and businesses</h3>
       <p class="body-copy">We install holiday lighting for the City of Bryan, and this season we&rsquo;re lighting City Hall for the City of College Station. We also light Jones Crossing, the shopping center on Wellborn Road. Managing an HOA or a business? See our <a href="/commercial-christmas-lighting/">commercial and HOA lighting</a> page.</p>
       <h3>How it works</h3>
-      <p class="body-copy">We design your display, install it, keep it working all season and take it down after the holidays. Last season we completed 900+ installs, and about 90% of our customers come back every year.</p>
+      <p class="body-copy">We design your display, install it, keep it working all season and take it down after the holidays. Last year we completed {{ stats.jobs.number }} commercial and residential jobs, and {{ stats.retention.number }} of our customers come back every year.</p>
     </div>
   </div>
 </section>
@@ -197,62 +207,11 @@ preloadImage: "/images/home1.jpg"
 <section class="stats-bar" aria-labelledby="stats-title">
   <div class="container">
     <h2 class="stats-bar__title" id="stats-title">Safety &amp; experience you can trust</h2>
-    <dl class="stats-grid">
-      <div class="stat reveal">
-        <div class="stat__icon" aria-hidden="true"><img src="/images/icons/icon-years.svg" alt="" width="22" height="22"></div>
-        <dt class="stat__number">11</dt>
-        <dd class="stat__label">Years of Experience</dd>
-      </div>
-      <div class="stat reveal">
-        <div class="stat__icon" aria-hidden="true"><img src="/images/icons/icon-team.svg" alt="" width="22" height="22"></div>
-        <dt class="stat__number">20+</dt>
-        <dd class="stat__label">Local First Responders &amp; Firefighters</dd>
-      </div>
-      <div class="stat reveal">
-        <div class="stat__icon" aria-hidden="true"><img src="/images/icons/icon-retention.svg" alt="" width="22" height="22"></div>
-        <dt class="stat__number">90%</dt>
-        <dd class="stat__label">Customer Retention from Year to Year</dd>
-      </div>
-      <div class="stat reveal">
-        <div class="stat__icon" aria-hidden="true"><img src="/images/icons/icon-jobs.svg" alt="" width="22" height="22"></div>
-        <dt class="stat__number">900+</dt>
-        <dd class="stat__label">Outdoor Lighting Installs Last Year</dd>
-      </div>
-    </dl>
+    {% include "stats.njk" %}
   </div>
 </section>
 
-<section class="process section" aria-labelledby="process-title">
-  <div class="container">
-    <div class="process__grid">
-      <div>
-        <span class="section-eyebrow">How It Works</span>
-        <h2 class="section-title" id="process-title">How to get a quote to hang Christmas lights on your home</h2>
-        <p class="section-lead">Our process from quote to installation:</p>
-        <p class="body-copy booking-note"><strong>Installs start mid-October.</strong> Book early to lock in your date and have your lights up before Thanksgiving.</p>
-        <button class="btn btn--primary" data-quote-trigger aria-haspopup="dialog">Get Your Free Quote</button>
-      </div>
-      <ol class="process__steps">
-        <li class="process-step reveal">
-          <span class="process-step__num" aria-hidden="true">1</span>
-          <div class="process-step__body"><p><strong>Send Us Your Address &amp; Inspiration Photos</strong></p></div>
-        </li>
-        <li class="process-step reveal">
-          <span class="process-step__num" aria-hidden="true">2</span>
-          <div class="process-step__body"><p><strong>We Send You a Mock-Up of Your Christmas Lights</strong></p></div>
-        </li>
-        <li class="process-step reveal">
-          <span class="process-step__num" aria-hidden="true">3</span>
-          <div class="process-step__body"><p><strong>After Approval, We Will Send You a Personalized Two-Part Quote:</strong></p><ul class="step-list"><li>The Supply Cost of Lights</li><li>The Labor Cost for Hanging Your Lights</li></ul></div>
-        </li>
-        <li class="process-step reveal">
-          <span class="process-step__num" aria-hidden="true">4</span>
-          <div class="process-step__body"><p><strong>Then We Will Schedule Your Installation &amp; Invoice You After the Job is Done!</strong></p><p>After the holidays, we&rsquo;ll take your lights down, pack them neatly and put them away for you!</p></div>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
+{% include "process-residential.njk" %}
 
 <section class="services-showcase section" aria-labelledby="light-title">
   <div class="container">
@@ -306,17 +265,7 @@ preloadImage: "/images/home1.jpg"
   </div>
 </section>
 
-<section class="why section" aria-labelledby="values-title">
-  <div class="container">
-    <span class="section-eyebrow">Our Difference</span>
-    <h2 class="section-title" id="values-title">Texas Light Crew Benefits &amp; Values</h2>
-    <p class="section-lead"><em>We bring our quality, service, and dedication from our jobs as first responders into our work.</em></p>
-    <div class="why__grid">
-      <p class="body-copy reveal">Texas Light Crew prides itself on being extremely responsive. We will always reply quickly to emails and inquiries and operate with complete integrity &ndash; if we say we will do something, then we will. Plus, we only send out background-checked first responders to your home, so you have confidence in who is working on your home. While on duty, you trust us with your life. When you hire us to install your Christmas lights, you get that same peace of mind and safety.</p>
-      <p class="body-copy reveal reveal-delay-1">We hire local community members to assemble and prepare lights and wreaths. In the Christmas season, we all could use some extra income. Just like you need a little help with Christmas lights and decor, some in our community need a job during this season as well.</p>
-    </div>
-  </div>
-</section>
+{% include "values.njk" %}
 
 <section class="faq section" aria-labelledby="faq-title">
   <div class="container">
@@ -344,34 +293,4 @@ preloadImage: "/images/home1.jpg"
   </div>
 </section>
 
-<section class="contact-section section" id="area-contact" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="contact-section__inner">
-      <div class="contact-info reveal">
-        <span class="section-eyebrow">Get in Touch</span>
-        <h2 class="section-title" id="contact-title">Contact Us</h2>
-        <p class="section-lead"><em>Contact Texas Light Crew for Your Professional Christmas Light Installation in College Station.</em></p>
-        <div class="contact-list">
-          <div class="contact-item">
-            <div class="contact-item__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-            <div class="contact-item__body"><a href="mailto:bcssales@texaslightcrew.com">bcssales@texaslightcrew.com</a><p>Bryan / College Station</p></div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.66A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h.01v2.92z"/></svg></div>
-            <div class="contact-item__body"><a href="tel:9794364278">979-436-4278</a><p>Call or text us</p></div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div class="contact-item__body"><span>12850 Old Wellborn Rd</span><p>College Station, TX 77845</p></div>
-          </div>
-        </div>
-      </div>
-      <div class="contact-cta-box reveal reveal-delay-1">
-        <h3>Ready to Get Started?</h3>
-        <p>Request a free quote for your home or business in Bryan, College Station or the Brazos Valley.</p>
-        <button class="btn btn--primary" data-quote-trigger aria-haspopup="dialog">Get Your Free Quote</button>
-        <a href="/contact-us/" class="btn btn--outline">Contact Us</a>
-      </div>
-    </div>
-  </div>
-</section>
+{% include "contact-section.njk" %}
