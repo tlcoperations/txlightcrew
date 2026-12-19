@@ -64,9 +64,9 @@ Check each value against the page's visible contact section before committing. T
 ## B. On-page
 
 ### B1. Social share images
-- [ ] Create `src/images/social/default-1200x630.jpg` (JPG, not WebP, for widest support) from a strong homepage photo. Optionally one per area page from that page's own photos.
-- [ ] `base.njk`: add `og:image`, `og:image:width`, `og:image:height`, `og:image:alt` and `twitter:image`, using front matter `ogImage` / `ogImageAlt` with the default as fallback. URLs must be absolute (`{{ site.url }}...`).
-- [ ] Skip these tags on `noindex` pages if that's simpler.
+- [x] Create `src/images/social/default-1200x630.jpg` (JPG, not WebP, for widest support) from a strong homepage photo. Optionally one per area page from that page's own photos.
+- [x] `base.njk`: add `og:image`, `og:image:width`, `og:image:height`, `og:image:alt` and `twitter:image`, using front matter `ogImage` / `ogImageAlt` with the default as fallback. URLs must be absolute (`{{ site.url }}...`).
+- [x] Skip these tags on `noindex` pages if that's simpler.
 
 ### B2. Meta descriptions (keep under ~155 characters)
 Drafts below; Jeremy approves before commit.

@@ -36,7 +36,7 @@ No test or lint scripts are defined.
 - `src/about-us.njk`: About Us page (`/about-us/`, live URL kept). Photos in `src/images/about/`; the gallery reuses three photos from `src/images/projects/`. Page CSS is under "ABOUT PAGE" at the end of `main.css` (`.about-history`, `.values-grid`, `.team-grid`, `.team-card`). Email is bcssales, as on the live page.
 - `src/contact-us.njk`: Contact page (`/contact-us/`, live URL kept). Hero image `src/images/contact/contact-1200.webp` (from the old site's `contact.jpg`). Lists both live emails (bcssales for residential, austinsales for Austin commercial), phone, address and the SMS consent text. Quote buttons open the Jobber pop-up (`data-quote-trigger`); the page has no per-location links of its own. Page CSS is under "CONTACT PAGE" at the end of `main.css`.
 - No links to `/terms/` or `/privacy/` anywhere on the new site (Jeremy's decision, 2026-12-19); the contact page's SMS consent text drops the live "See our SMS Terms and Privacy Policy" sentence.
-- `src/_layouts/base.njk`: base layout, includes inlined critical CSS
+- `src/_layouts/base.njk`: base layout, includes inlined critical CSS. Social share image tags (`og:image`, `twitter:image`) default to `src/images/social/default-1200x630.jpg`; a page can set front matter `ogImage` (root-relative path), `ogImageAlt`, `ogImageWidth`, `ogImageHeight` to override. Skipped on `noindex` pages.
 - `src/_includes/`: header, footer, quote modal
 - `src/css/main.css`: full stylesheet
 - `src/css/fonts/`: self-hosted Figtree and PT Sans

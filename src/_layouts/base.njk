@@ -16,11 +16,18 @@
   <meta property="og:description" content="{{ description or "Have the best Christmas lights in the neighborhood this year without lifting a finger. Local first responders will hang your lights for you!" }}">
   <meta property="og:site_name" content="Texas Light Crew">
   <meta property="og:locale" content="en_US">
+  {% if not noindex %}
+  <meta property="og:image" content="{{ site.url }}{{ ogImage or "/images/social/default-1200x630.jpg" }}">
+  <meta property="og:image:width" content="{{ ogImageWidth or 1200 }}">
+  <meta property="og:image:height" content="{{ ogImageHeight or 630 }}">
+  <meta property="og:image:alt" content="{{ ogImageAlt or "Christmas lights on a roofline at dusk, installed by Texas Light Crew" }}">
+  {% endif %}
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ title or "Professional Christmas Light Installation | Texas Light Crew" }}">
   <meta name="twitter:description" content="{{ description or "Have the best Christmas lights in the neighborhood this year without lifting a finger. Local first responders will hang your lights for you!" }}">
+  {% if not noindex %}<meta name="twitter:image" content="{{ site.url }}{{ ogImage or "/images/social/default-1200x630.jpg" }}">{% endif %}
 
   <!-- Robots -->
   <meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
