@@ -44,7 +44,7 @@ No test or lint scripts are defined.
 - Intended Render settings once connected: build command `npm install; npm run build`, publish directory `_site` (from README.md).
 
 ## Conventions
-- Keep the live WordPress site's URLs for every page (e.g. `/about-us/`, `/contact-us/`, `/services/`, `/projects/`, `/privacy/`, `/terms/`, `/free-quote/`, `/professional-christmas-light-installation-in-<area>-tx/`). Set `permalink:` in front matter to match. Redirect only when a change is deliberate.
+- Keep the live WordPress site's URLs for every page (e.g. `/about-us/`, `/contact-us/`, `/services/`, `/projects/`, `/terms/`, `/free-quote/`, `/professional-christmas-light-installation-in-<area>-tx/`). Set `permalink:` in front matter to match. Redirect only when a change is deliberate.
 - `/austin-leander/` has been split to match the live site: header and footer now link to the Georgetown/Round Rock/Pflugerville page and to `/professional-christmas-light-installation-in-leander-tx/` (Leander page not built yet).
 - Mobile-first. Desktop navigation styles start at 900px.
 - Meet WCAG 2.1 AA: semantic HTML, visible focus states, alt text, accessible nav and modal.
