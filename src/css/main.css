@@ -1461,3 +1461,60 @@ a:focus-visible {
 .contact-list { display: flex; flex-direction: column; gap: 1.25rem; }
 .contact-item__body span { font-weight: 600; }
 .contact-item__body a { overflow-wrap: anywhere; }
+
+/* === AREA PAGES (Georgetown / Round Rock / Pflugerville) === */
+.area-info { background: var(--navy-mid); }
+.area-info__inner { max-width: 760px; }
+.area-info__inner h3,
+.faq__item h3 {
+  color: var(--white);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 2rem 0 .5rem;
+}
+.area-info__inner .body-copy a,
+.options-note a,
+.nearby-areas a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.booking-note { margin: 1rem 0 2rem; max-width: 600px; }
+.booking-note strong { color: var(--white); }
+.options-note { margin-top: 2rem; }
+.faq { background: var(--navy-mid); }
+.nearby-areas {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.nearby-areas strong { color: var(--white); }
+#area-contact { scroll-margin-top: 80px; }
+/* Area pages with no FAQ (Waco, Temple): no divider above the nearby-areas block */
+.nearby-areas:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Temple team section (reuses .intro__grid) */
+.intro__text h3 {
+  color: var(--white);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 1.5rem 0 .5rem;
+}
+.intro__text .body-copy a:not(.btn) {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Visible heading above the stats band (area and commercial pages) */
+.stats-bar__title {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  color: var(--white);
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: 2rem;
+}

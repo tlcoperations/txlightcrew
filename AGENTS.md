@@ -29,6 +29,7 @@ No test or lint scripts are defined.
 ## Structure
 - `src/index.njk`: homepage
 - `src/commercial-christmas-lighting.njk`: commercial and HOA page (`/commercial-christmas-lighting/`, same URL as the old site); photos in `src/images/commercial/`
+- `src/professional-christmas-light-installation-in-georgetown-round-rock-pflugerville-tx.njk`: Georgetown / Round Rock / Pflugerville area page (live URL kept). Reuses photos from `src/images/commercial/`; page-only photos in `src/images/georgetown/`. Area-page CSS is under "AREA PAGES" at the end of `main.css` (`.area-info`, `.faq`, `.nearby-areas`), reusable for other city pages.
 - `src/_layouts/base.njk`: base layout, includes inlined critical CSS
 - `src/_includes/`: header, footer, quote modal
 - `src/css/main.css`: full stylesheet
@@ -43,6 +44,8 @@ No test or lint scripts are defined.
 - Intended Render settings once connected: build command `npm install; npm run build`, publish directory `_site` (from README.md).
 
 ## Conventions
+- Keep the live WordPress site's URLs for every page (e.g. `/about-us/`, `/contact-us/`, `/services/`, `/projects/`, `/privacy/`, `/terms/`, `/free-quote/`, `/professional-christmas-light-installation-in-<area>-tx/`). Set `permalink:` in front matter to match. Redirect only when a change is deliberate.
+- `/austin-leander/` has been split to match the live site: header and footer now link to the Georgetown/Round Rock/Pflugerville page and to `/professional-christmas-light-installation-in-leander-tx/` (Leander page not built yet).
 - Mobile-first. Desktop navigation styles start at 900px.
 - Meet WCAG 2.1 AA: semantic HTML, visible focus states, alt text, accessible nav and modal.
 - No external CDN resources.
@@ -51,11 +54,20 @@ No test or lint scripts are defined.
 - Render's filesystem is case-sensitive: match filename case exactly.
 
 ## Known gaps (as of 2026-11-29)
-- `src/` has only the homepage and the commercial page. The header, footer and modal link to pages such as `/services/`, `/bcs/` and `/contact/` that have no source file here.
+- `src/` has the homepage, the commercial page and the five area pages. The header, footer and modal still link to pages such as `/services/`, `/projects/`, `/about-us/` and `/contact-us/` that have no source file here.
 - `package-lock.json` is listed in `.gitignore`.
 
-- Contact details follow the live site: phone 979-436-4278 and 12850 Old Wellborn Rd, College Station, TX 77845 on every page; email addresses vary by page, so copy them from the matching live page.
+- Contact details follow the live site: phone 979-436-4278 (Austin-area pages may use (512) 240-9890; see below) and 12850 Old Wellborn Rd, College Station, TX 77845 on every page; email addresses vary by page, so copy them from the matching live page.
+- Exception: the Georgetown/Round Rock/Pflugerville page uses the Austin number (512) 240-9890 in its contact section and JSON-LD, matching the live page (decided 2026-12-19). The footer still shows 979-436-4278.
 - The commercial page's stats differ from the homepage; confirm which are current.
 
 ## Secrets
 Never put passwords, API keys or tokens in this file or the repo.
+
+## Area pages (built 2026-12-19)
+All five live area URLs now have source files in `src/` (`professional-christmas-light-installation-in-<area>-tx.njk`): bryan-college-station, georgetown-round-rock-pflugerville, leander, temple, waco. Each follows its live page's sections and text.
+- Shared residential photos are in `src/images/residential/`; Temple photos are in `src/images/temple/`.
+- Phone and email follow each live page: BCS 979-436-4278 / bcssales; Waco 979-436-4278 / wacosales; Leander (512) 240-9890 / leandersales; Georgetown (512) 240-9890 / austinsales; Temple (254) 218-5690 / templesales. The College Station address appears on every page.
+- The quote modal has a Temple / Belton / Salado option (Jobber hub from the live Temple page). The header dropdown and footer list all five areas; header links set `aria-current` on their own page.
+- Google profiles: Temple cid 4987667087936830806; Austin area (Georgetown, Leander) cid 11857068249179463307; Waco and BCS share one profile, cid 8322766863929716250 (confirmed by Jeremy).
+- `src/images/residential/novosad-brighter-scaled.jpg` is unused (pages use `novosad-brighter-1200.webp`); Jeremy chose to keep it.
