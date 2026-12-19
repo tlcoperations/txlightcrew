@@ -44,11 +44,11 @@ Target model:
 
 Check each value against the page's visible contact section before committing. The schema must match what the page shows.
 
-- [ ] Homepage: `Organization` node; remove `LocalBusiness`, `telephone`/`email`/`openingHoursSpecification` from it (they move to locations).
-- [ ] Five area pages: `#location` node as above.
-- [ ] About, Contact, Services, Projects, Options, Commercial: reference `#organization`; remove embedded `#business` copies.
-- [ ] `areaServed` lists agree with each page's visible text. The homepage currently leaves out Temple, Belton and Salado; the commercial page names Conroe, The Woodlands, Magnolia, Montgomery and Cypress, which appear nowhere else. Make each page's list match what that page says.
-- **Ask Jeremy before finishing:** every location currently shows the College Station street address. Is that the address on each Google profile, or are some profiles service-area only? If a profile shows no address, that location's node should have `areaServed` but no street address.
+- [x] Homepage: `Organization` node; remove `LocalBusiness`, `telephone`/`email`/`openingHoursSpecification` from it (they move to locations).
+- [x] Five area pages: `#location` node as above.
+- [x] About, Contact, Services, Projects, Options, Commercial: reference `#organization`; remove embedded `#business` copies.
+- [x] `areaServed` lists agree with each page's visible text. The homepage currently leaves out Temple, Belton and Salado; the commercial page names Conroe, The Woodlands, Magnolia, Montgomery and Cypress, which appear nowhere else. Make each page's list match what that page says.
+- **Answered (2026-12-19):** Jeremy says some profiles are service-area only but not which. Only the Bryan/College Station node keeps the street address; the other four have `areaServed` only. Confirm which profiles show an address (open question in AGENTS.md). Original question: every location currently shows the College Station street address. Is that the address on each Google profile, or are some profiles service-area only? If a profile shows no address, that location's node should have `areaServed` but no street address.
 
 ### A3. Opening hours
 - [ ] Ask Jeremy whether Mon–Sat 8:00–18:00 is right for every location and matches the Google profiles. If yes, put it on the location nodes and show the hours on the contact page. If unsure, remove `openingHoursSpecification` rather than guess.

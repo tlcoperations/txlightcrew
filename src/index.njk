@@ -11,55 +11,34 @@ preloadImage: "/images/home1.jpg"
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
-      "@id": "https://texaslightcrew.com/#business",
+      "@type": "Organization",
+      "@id": "https://texaslightcrew.com/#organization",
       "name": "Texas Light Crew",
+      "alternateName": [
+        "TLC",
+        "BCS Christmas Lights"
+      ],
       "url": "https://texaslightcrew.com/",
       "logo": "https://texaslightcrew.com/images/logo.svg",
-      "image": "https://texaslightcrew.com/images/home1.jpg",
       "description": "Professional Christmas light installation by local first responders serving Bryan/College Station, Austin, Waco, and surrounding Central Texas areas.",
-      "telephone": "+19794364278",
-      "email": "bcssales@texaslightcrew.com",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "12850 Old Wellborn Rd",
-        "addressLocality": "College Station",
-        "addressRegion": "TX",
-        "postalCode": "77845",
-        "addressCountry": "US"
-      },
-      "areaServed": [
-        {"@type": "City", "name": "Bryan"},
-        {"@type": "City", "name": "College Station"},
-        {"@type": "City", "name": "Waco"},
-        {"@type": "City", "name": "Cedar Park"},
-        {"@type": "City", "name": "Round Rock"},
-        {"@type": "City", "name": "Pflugerville"},
-        {"@type": "City", "name": "Leander"},
-        {"@type": "City", "name": "Liberty Hill"},
-        {"@type": "City", "name": "Georgetown"},
-        {"@type": "City", "name": "Austin"}
-      ],
       "sameAs": [
         "https://www.facebook.com/Texaslightcrew",
         "https://www.instagram.com/texaslightcrew/"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-        "opens": "08:00",
-        "closes": "18:00"
-      }
+      ]
     },
     {
       "@type": "Service",
       "@id": "https://texaslightcrew.com/#service",
-      "provider": {"@id": "https://texaslightcrew.com/#business"},
+      "provider": {
+        "@id": "https://texaslightcrew.com/#organization"
+      },
       "name": "Professional Christmas Light Installation",
       "serviceType": "Holiday Light Installation",
       "description": "Professional Christmas and holiday light installation with commercial-grade lights, 3-year warranty, and experienced, background-checked first responders.",
-      "areaServed": {"@type": "State", "name": "Texas"},
+      "areaServed": {
+        "@type": "State",
+        "name": "Texas"
+      },
       "offers": {
         "@type": "Offer",
         "availability": "https://schema.org/InStock",
@@ -71,7 +50,9 @@ preloadImage: "/images/home1.jpg"
       "@id": "https://texaslightcrew.com/#website",
       "url": "https://texaslightcrew.com/",
       "name": "Texas Light Crew",
-      "publisher": {"@id": "https://texaslightcrew.com/#business"}
+      "publisher": {
+        "@id": "https://texaslightcrew.com/#organization"
+      }
     }
   ]
 }

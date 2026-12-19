@@ -22,6 +22,33 @@ bookingNote: true
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "LocalBusiness",
+      "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/#location",
+      "name": "Texas Light Crew (Leander, Cedar Park and Liberty Hill)",
+      "url": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/",
+      "parentOrganization": {
+        "@id": "https://texaslightcrew.com/#organization"
+      },
+      "telephone": "+15122409890",
+      "email": "leandersales@texaslightcrew.com",
+      "image": "https://texaslightcrew.com/images/home1.jpg",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Leander, TX"
+        },
+        {
+          "@type": "City",
+          "name": "Cedar Park, TX"
+        },
+        {
+          "@type": "City",
+          "name": "Liberty Hill, TX"
+        }
+      ],
+      "hasMap": "https://maps.google.com/maps?cid=11857068249179463307"
+    },
+    {
       "@type": "Service",
       "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/#service",
       "name": "Christmas light installation in Leander, Cedar Park and Liberty Hill",
@@ -29,35 +56,68 @@ bookingNote: true
       "url": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/",
       "description": "Design, installation, in-season maintenance and takedown of holiday lighting by local firefighters and first responders.",
       "provider": {
-        "@type": "LocalBusiness",
-        "@id": "https://texaslightcrew.com/#business",
-        "name": "Texas Light Crew",
-        "url": "https://texaslightcrew.com/",
-        "telephone": "+15122409890",
-        "email": "leandersales@texaslightcrew.com",
-        "address": {"@type": "PostalAddress", "streetAddress": "12850 Old Wellborn Rd", "addressLocality": "College Station", "addressRegion": "TX", "postalCode": "77845", "addressCountry": "US"},
-        "sameAs": ["https://maps.google.com/maps?cid=11857068249179463307", "https://www.facebook.com/Texaslightcrew", "https://www.instagram.com/texaslightcrew/"]
+        "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/#location"
       },
       "areaServed": [
-        {"@type": "City", "name": "Leander, TX"},
-        {"@type": "City", "name": "Cedar Park, TX"},
-        {"@type": "City", "name": "Liberty Hill, TX"}
+        {
+          "@type": "City",
+          "name": "Leander, TX"
+        },
+        {
+          "@type": "City",
+          "name": "Cedar Park, TX"
+        },
+        {
+          "@type": "City",
+          "name": "Liberty Hill, TX"
+        }
       ]
     },
     {
       "@type": "FAQPage",
       "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "Do you serve Liberty Hill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Liberty Hill is one of our busiest areas."}},
-        {"@type": "Question", "name": "Can you work within my HOA’s rules?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design displays that fit HOA guidelines."}},
-        {"@type": "Question", "name": "When should I book?", "acceptedAnswer": {"@type": "Answer", "text": "As early as you can. We start installing in mid-October, and the best time to get your lights up is mid-October to early November. That’s the surest way to have them glowing by Thanksgiving. Getting them up early doesn’t mean turning them on early: your lights run on a timer, so you decide when they come on. Book now, pick your install date, and it’s one more thing off your plate this season."}}
+        {
+          "@type": "Question",
+          "name": "Do you serve Liberty Hill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Liberty Hill is one of our busiest areas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you work within my HOA’s rules?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We design displays that fit HOA guidelines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As early as you can. We start installing in mid-October, and the best time to get your lights up is mid-October to early November. That’s the surest way to have them glowing by Thanksgiving. Getting them up early doesn’t mean turning them on early: your lights run on a timer, so you decide when they come on. Book now, pick your install date, and it’s one more thing off your plate this season."
+          }
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://texaslightcrew.com/"},
-        {"@type": "ListItem", "position": 2, "name": "Christmas Light Installation in Leander, Liberty Hill & Cedar Park", "item": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texaslightcrew.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Christmas Light Installation in Leander, Liberty Hill & Cedar Park",
+          "item": "https://texaslightcrew.com/professional-christmas-light-installation-in-leander-tx/"
+        }
       ]
     }
   ]

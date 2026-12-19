@@ -21,38 +21,33 @@ contact:
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["CollectionPage", "ImageGallery"],
+      "@type": [
+        "CollectionPage",
+        "ImageGallery"
+      ],
       "@id": "https://texaslightcrew.com/projects/#gallery",
       "name": "Christmas Light Installation Projects",
       "url": "https://texaslightcrew.com/projects/",
       "description": "Photos of professional Christmas light installations by Texas Light Crew on homes, businesses and neighborhoods in Bryan/College Station, Temple and Belton, Waco, and the Austin area.",
       "about": {
-        "@type": "LocalBusiness",
-        "@id": "https://texaslightcrew.com/#business",
-        "name": "Texas Light Crew",
-        "url": "https://texaslightcrew.com/",
-        "telephone": "+19794364278",
-        "address": {"@type": "PostalAddress", "streetAddress": "12850 Old Wellborn Rd", "addressLocality": "College Station", "addressRegion": "TX", "postalCode": "77845", "addressCountry": "US"},
-        "areaServed": [
-          {"@type": "City", "name": "Bryan, TX"},
-          {"@type": "City", "name": "College Station, TX"},
-          {"@type": "City", "name": "Temple, TX"},
-          {"@type": "City", "name": "Belton, TX"},
-          {"@type": "City", "name": "Waco, TX"},
-          {"@type": "City", "name": "Leander, TX"},
-          {"@type": "City", "name": "Cedar Park, TX"},
-          {"@type": "City", "name": "Georgetown, TX"},
-          {"@type": "City", "name": "Round Rock, TX"},
-          {"@type": "City", "name": "Pflugerville, TX"}
-        ],
-        "sameAs": ["https://www.facebook.com/Texaslightcrew", "https://www.instagram.com/texaslightcrew/"]
+        "@id": "https://texaslightcrew.com/#organization"
       }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://texaslightcrew.com/"},
-        {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://texaslightcrew.com/projects/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texaslightcrew.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://texaslightcrew.com/projects/"
+        }
       ]
     }
   ]

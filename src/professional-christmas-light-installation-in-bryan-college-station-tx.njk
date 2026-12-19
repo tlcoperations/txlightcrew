@@ -22,6 +22,53 @@ bookingNote: true
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "LocalBusiness",
+      "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-bryan-college-station-tx/#location",
+      "name": "Texas Light Crew (Bryan/College Station)",
+      "url": "https://texaslightcrew.com/professional-christmas-light-installation-in-bryan-college-station-tx/",
+      "parentOrganization": {
+        "@id": "https://texaslightcrew.com/#organization"
+      },
+      "telephone": "+19794364278",
+      "email": "bcssales@texaslightcrew.com",
+      "image": "https://texaslightcrew.com/images/home1.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "12850 Old Wellborn Rd",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "postalCode": "77845",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bryan, TX"
+        },
+        {
+          "@type": "City",
+          "name": "College Station, TX"
+        },
+        {
+          "@type": "City",
+          "name": "Navasota, TX"
+        },
+        {
+          "@type": "City",
+          "name": "Brenham, TX"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Brazos County, TX"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Robertson County, TX"
+        }
+      ],
+      "hasMap": "https://maps.google.com/maps?cid=8322766863929716250"
+    },
+    {
       "@type": "Service",
       "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-bryan-college-station-tx/#service",
       "name": "Christmas light installation in Bryan and College Station",
@@ -29,25 +76,7 @@ bookingNote: true
       "url": "https://texaslightcrew.com/professional-christmas-light-installation-in-bryan-college-station-tx/",
       "description": "Design, installation, in-season maintenance and takedown of holiday lighting by local firefighters and first responders.",
       "provider": {
-        "@type": "LocalBusiness",
-        "@id": "https://texaslightcrew.com/#business",
-        "name": "Texas Light Crew",
-        "url": "https://texaslightcrew.com/",
-        "telephone": "+19794364278",
-        "email": "bcssales@texaslightcrew.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "12850 Old Wellborn Rd",
-          "addressLocality": "College Station",
-          "addressRegion": "TX",
-          "postalCode": "77845",
-          "addressCountry": "US"
-        },
-        "sameAs": [
-          "https://maps.google.com/maps?cid=8322766863929716250",
-          "https://www.facebook.com/Texaslightcrew",
-          "https://www.instagram.com/texaslightcrew/"
-        ]
+        "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-bryan-college-station-tx/#location"
       },
       "areaServed": [
         {

@@ -24,40 +24,49 @@ contact:
       "name": "About Texas Light Crew",
       "url": "https://texaslightcrew.com/about-us/",
       "description": "Texas Light Crew is a Christmas light installation business run by local firefighters and first responders in Bryan/College Station, Waco and North Austin.",
-      "about": {"@id": "https://texaslightcrew.com/#business"}
+      "about": {
+        "@id": "https://texaslightcrew.com/#organization"
+      }
     },
     {
-      "@type": "LocalBusiness",
-      "@id": "https://texaslightcrew.com/#business",
-      "name": "Texas Light Crew",
-      "alternateName": ["TLC", "BCS Christmas Lights"],
-      "url": "https://texaslightcrew.com/",
-      "telephone": "+19794364278",
-      "email": "bcssales@texaslightcrew.com",
-      "address": {"@type": "PostalAddress", "streetAddress": "12850 Old Wellborn Rd", "addressLocality": "College Station", "addressRegion": "TX", "postalCode": "77845", "addressCountry": "US"},
-      "areaServed": [
-        {"@type": "City", "name": "Bryan, TX"},
-        {"@type": "City", "name": "College Station, TX"},
-        {"@type": "City", "name": "Waco, TX"},
-        {"@type": "City", "name": "Temple, TX"},
-        {"@type": "City", "name": "Leander, TX"},
-        {"@type": "City", "name": "Cedar Park, TX"},
-        {"@type": "City", "name": "Georgetown, TX"},
-        {"@type": "City", "name": "Round Rock, TX"},
-        {"@type": "City", "name": "Pflugerville, TX"}
-      ],
-      "employee": [
-        {"@type": "Person", "name": "Jeff Keefauver", "jobTitle": "Co-owner"},
-        {"@type": "Person", "name": "Garrison Jenkins", "jobTitle": "Co-owner"},
-        {"@type": "Person", "name": "Johnathan Ortega", "jobTitle": "Waco area installer"}
-      ],
-      "sameAs": ["https://www.facebook.com/Texaslightcrew", "https://www.instagram.com/texaslightcrew/"]
+      "@type": "Person",
+      "name": "Jeff Keefauver",
+      "jobTitle": "Co-owner",
+      "worksFor": {
+        "@id": "https://texaslightcrew.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Garrison Jenkins",
+      "jobTitle": "Co-owner",
+      "worksFor": {
+        "@id": "https://texaslightcrew.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Johnathan Ortega",
+      "jobTitle": "Waco area installer",
+      "worksFor": {
+        "@id": "https://texaslightcrew.com/#organization"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://texaslightcrew.com/"},
-        {"@type": "ListItem", "position": 2, "name": "About Us", "item": "https://texaslightcrew.com/about-us/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texaslightcrew.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About Us",
+          "item": "https://texaslightcrew.com/about-us/"
+        }
       ]
     }
   ]

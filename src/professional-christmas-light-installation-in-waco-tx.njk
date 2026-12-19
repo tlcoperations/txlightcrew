@@ -21,6 +21,29 @@ contact:
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "LocalBusiness",
+      "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-waco-tx/#location",
+      "name": "Texas Light Crew (Waco)",
+      "url": "https://texaslightcrew.com/professional-christmas-light-installation-in-waco-tx/",
+      "parentOrganization": {
+        "@id": "https://texaslightcrew.com/#organization"
+      },
+      "telephone": "+19794364278",
+      "email": "wacosales@texaslightcrew.com",
+      "image": "https://texaslightcrew.com/images/home1.jpg",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Waco, TX"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "McLennan County, TX"
+        }
+      ],
+      "hasMap": "https://maps.google.com/maps?cid=8322766863929716250"
+    },
+    {
       "@type": "Service",
       "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-waco-tx/#service",
       "name": "Christmas light installation in Waco",
@@ -28,25 +51,34 @@ contact:
       "url": "https://texaslightcrew.com/professional-christmas-light-installation-in-waco-tx/",
       "description": "Design, installation, in-season maintenance and takedown of holiday lighting by local firefighters and first responders.",
       "provider": {
-        "@type": "LocalBusiness",
-        "@id": "https://texaslightcrew.com/#business",
-        "name": "Texas Light Crew",
-        "url": "https://texaslightcrew.com/",
-        "telephone": "+19794364278",
-        "email": "wacosales@texaslightcrew.com",
-        "address": {"@type": "PostalAddress", "streetAddress": "12850 Old Wellborn Rd", "addressLocality": "College Station", "addressRegion": "TX", "postalCode": "77845", "addressCountry": "US"},
-        "sameAs": ["https://maps.google.com/maps?cid=8322766863929716250", "https://www.facebook.com/Texaslightcrew", "https://www.instagram.com/texaslightcrew/"]
+        "@id": "https://texaslightcrew.com/professional-christmas-light-installation-in-waco-tx/#location"
       },
       "areaServed": [
-        {"@type": "City", "name": "Waco, TX"},
-        {"@type": "AdministrativeArea", "name": "McLennan County, TX"}
+        {
+          "@type": "City",
+          "name": "Waco, TX"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "McLennan County, TX"
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://texaslightcrew.com/"},
-        {"@type": "ListItem", "position": 2, "name": "Christmas Light Installation in Waco", "item": "https://texaslightcrew.com/professional-christmas-light-installation-in-waco-tx/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://texaslightcrew.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Christmas Light Installation in Waco",
+          "item": "https://texaslightcrew.com/professional-christmas-light-installation-in-waco-tx/"
+        }
       ]
     }
   ]
