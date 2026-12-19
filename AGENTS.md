@@ -62,6 +62,13 @@ No test or lint scripts are defined.
 - Exception: the Georgetown/Round Rock/Pflugerville page uses the Austin number (512) 240-9890 in its contact section and JSON-LD, matching the live page (decided 2026-12-19). The footer still shows 979-436-4278.
 - The commercial page's stats differ from the homepage; confirm which are current.
 
+## Photo lightbox
+- Work-photo galleries open a larger view in a lightbox. Add `data-lightbox="<group>"` to a gallery container; `src/js/main.js` ("PHOTO LIGHTBOX") wraps each `<img>` inside it in a button and builds one shared `<dialog>`. Containers with the same group name on a page are browsed together.
+- The viewer shows the image's own file at up to its natural size (max 1200px wide). To show a bigger file than the thumbnail, add `data-full="/images/..."` to the `<img>`.
+- Caption: the figure's `<figcaption>` if there is one, otherwise the alt text (hidden from screen readers when it repeats the alt).
+- Keyboard: arrows, Home/End, Esc; swipe on touch; clicking outside the photo closes; focus returns to the photo that opened it. CSS is under "PHOTO LIGHTBOX" at the end of `main.css`.
+- Used on: homepage Portfolio (`work`) and event photos (`events`), commercial page (`commercial`, both showcase rows), the five area pages' Portfolio (`work`), and `/projects/` (`projects`). Not used on the "What We Light" service cards or team photos.
+
 ## Secrets
 Never put passwords, API keys or tokens in this file or the repo.
 
