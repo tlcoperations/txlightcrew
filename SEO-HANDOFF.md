@@ -51,7 +51,7 @@ Check each value against the page's visible contact section before committing. T
 - **Answered (2026-12-19):** Jeremy says some profiles are service-area only but not which. Only the Bryan/College Station node keeps the street address; the other four have `areaServed` only. Confirm which profiles show an address (open question in AGENTS.md). Original question: every location currently shows the College Station street address. Is that the address on each Google profile, or are some profiles service-area only? If a profile shows no address, that location's node should have `areaServed` but no street address.
 
 ### A3. Opening hours
-- [ ] Ask Jeremy whether Mon–Sat 8:00–18:00 is right for every location and matches the Google profiles. If yes, put it on the location nodes and show the hours on the contact page. If unsure, remove `openingHoursSpecification` rather than guess.
+- [x] (Jeremy unsure, so hours are removed from the structured data; question added to AGENTS.md) Ask Jeremy whether Mon–Sat 8:00–18:00 is right for every location and matches the Google profiles. If yes, put it on the location nodes and show the hours on the contact page. If unsure, remove `openingHoursSpecification` rather than guess.
 
 ### A4. FAQ sections for Temple and Waco
 - [ ] Add a "Common questions" section and matching `FAQPage` JSON-LD to `professional-christmas-light-installation-in-temple-tx.njk` and `...-waco-tx.njk`, styled like the BCS page (`.faq`).

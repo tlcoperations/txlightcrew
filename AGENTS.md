@@ -106,6 +106,10 @@ These came out of the AEO/AI-search review. Each needs a business decision or fa
 - **Combined FAQ:** key facts are scattered across pages (October 15 discount, when lights come down, customers own their lights, 3-year warranty, 48-hour response, HOA rules, insurance). Decide where a single answer-first FAQ goes (homepage, Services, or its own page) and confirm each answer.
 - **Projects captions:** `/projects/` has about 400 words. Add a short caption per photo (city and light type)? Needs the city for each photo.
 
+### Questions to ask the owner
+- **Opening hours:** the old homepage markup said Mon-Sat 8:00-18:00, but nobody has confirmed it. It was removed from the structured data (2026-12-19). If confirmed for each location and the Google profiles, add `openingHoursSpecification` to the `#location` nodes and show the hours on the contact page.
+- **Street address per Google profile:** Jeremy says some profiles are service-area only, but not which. Only the Bryan/College Station `#location` node has the College Station street address; the Waco, Temple, Leander and Georgetown nodes have `areaServed` only. The pages still show the College Station address in their contact sections. Confirm each profile and adjust the nodes and visible text to match.
+
 ## Secrets
 Never put passwords, API keys or tokens in this file or the repo.
 
