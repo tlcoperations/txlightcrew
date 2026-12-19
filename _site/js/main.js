@@ -12,6 +12,60 @@
     onScroll();
   }
 
+  /* === HERO VIDEO ===
+     Decorative background video. Starts after page load, never for visitors who
+     prefer reduced motion or have Save-Data / a slow connection. The pause button
+     (WCAG 2.2.2) lets anyone stop it. */
+  (function () {
+    const video = document.getElementById('hero-video');
+    const toggle = document.getElementById('hero-video-toggle');
+    if (!video || !toggle) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const conn = navigator.connection || {};
+    if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+
+    function setState(playing) {
+      video.parentElement.classList.add('has-video');
+      video.classList.toggle('is-playing', playing);
+      video.classList.toggle('is-paused', !playing);
+      toggle.classList.toggle('is-paused', !playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    }
+
+    function start() {
+      if (reduceMotion.matches) return;
+      const attempt = video.play();
+      if (!attempt || !attempt.then) return;
+      attempt.then(function () {
+        toggle.hidden = false;
+        setState(true);
+      }).catch(function () { /* autoplay blocked: the still image stays */ });
+    }
+
+    toggle.addEventListener('click', function () {
+      if (video.paused) {
+        video.play().then(function () { setState(true); }).catch(function () {});
+      } else {
+        video.pause();
+        setState(false);
+      }
+    });
+
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches && !video.paused) {
+        video.pause();
+        setState(false);
+      }
+    });
+
+    if (document.readyState === 'complete') {
+      start();
+    } else {
+      window.addEventListener('load', start, { once: true });
+    }
+  })();
+
   /* === MOBILE NAV === */
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
