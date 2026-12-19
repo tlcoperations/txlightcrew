@@ -3,6 +3,12 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/images");
+  // GitHub Pages: serve the build as-is (no Jekyll processing)
+  eleventyConfig.addPassthroughCopy("src/.nojekyll");
+
+  // Every page's date (used for <lastmod> in sitemap.xml) comes from its
+  // last git commit. Builds need full git history (not a shallow clone).
+  eleventyConfig.addGlobalData("date", "git Last Modified");
 
   return {
     dir: {
