@@ -6,12 +6,12 @@
   <title>{{ title or "Professional Christmas Light Installation | Texas Light Crew" }}</title>
   <meta name="description" content="{{ description or "Have the best Christmas lights in the neighborhood this year without lifting a finger. Local first responders will hang your lights for you!" }}">
 
-  <!-- Canonical -->
-  <link rel="canonical" href="{{ canonical or "https://texaslightcrew.com/" }}">
+  <!-- Canonical (left out on noindex pages such as 404.html) -->
+  {% if not noindex %}<link rel="canonical" href="{{ canonical or "https://texaslightcrew.com/" }}">{% endif %}
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ canonical or "https://texaslightcrew.com/" }}">
+  {% if not noindex %}<meta property="og:url" content="{{ canonical or "https://texaslightcrew.com/" }}">{% endif %}
   <meta property="og:title" content="{{ title or "Professional Christmas Light Installation | Texas Light Crew" }}">
   <meta property="og:description" content="{{ description or "Have the best Christmas lights in the neighborhood this year without lifting a finger. Local first responders will hang your lights for you!" }}">
   <meta property="og:site_name" content="Texas Light Crew">
@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="{{ description or "Have the best Christmas lights in the neighborhood this year without lifting a finger. Local first responders will hang your lights for you!" }}">
 
   <!-- Robots -->
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
 
   <!-- Preload hero image for LCP -->
   {% if preloadImage %}<link rel="preload" as="image" href="{{ preloadImage }}" fetchpriority="high">{% endif %}
