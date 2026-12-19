@@ -133,36 +133,7 @@ preloadImage: "/images/home1.jpg"
      ═══════════════════════════════════════ -->
 <section class="stats-bar" aria-label="By the numbers">
   <div class="container">
-    <dl class="stats-grid">
-      <div class="stat reveal">
-        <div class="stat__icon" aria-hidden="true">
-          <img src="/images/icons/icon-years.svg" alt="" width="22" height="22">
-        </div>
-        <dt class="stat__number">10+</dt>
-        <dd class="stat__label">Years of Experience</dd>
-      </div>
-      <div class="stat reveal reveal-delay-1">
-        <div class="stat__icon" aria-hidden="true">
-          <img src="/images/icons/icon-team.svg" alt="" width="22" height="22">
-        </div>
-        <dt class="stat__number">30+</dt>
-        <dd class="stat__label">Local First Responders &amp; Firefighters</dd>
-      </div>
-      <div class="stat reveal reveal-delay-2">
-        <div class="stat__icon" aria-hidden="true">
-          <img src="/images/icons/icon-retention.svg" alt="" width="22" height="22">
-        </div>
-        <dt class="stat__number">96%</dt>
-        <dd class="stat__label">Customer Retention Year to Year</dd>
-      </div>
-      <div class="stat reveal reveal-delay-3">
-        <div class="stat__icon" aria-hidden="true">
-          <img src="/images/icons/icon-jobs.svg" alt="" width="22" height="22">
-        </div>
-        <dt class="stat__number">1,000+</dt>
-        <dd class="stat__label">Commercial &amp; Residential Jobs Last Year</dd>
-      </div>
-    </dl>
+    {% include "stats.njk" %}
   </div>
 </section>
 
