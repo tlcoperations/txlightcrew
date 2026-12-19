@@ -56,6 +56,7 @@ No test or lint scripts are defined.
 - `src/404.njk` builds `/404.html` (see "SEO work in progress").
 - `src/robots.njk` builds `/robots.txt`, which allows everything and points to the sitemap.
 - `src/redirects.njk` + `src/_data/redirects.json`: each `{ "from", "to" }` entry builds an HTML page at the old URL with an instant meta refresh, a canonical link to the new URL and `noindex`. Works on any static host. When you move a page, change its `permalink` and add an entry here. (Hosts' own 301 rules, e.g. a Cloudflare `_redirects` file, could be added later, but the build must not rely on them.)
+- `src/_headers` is copied to `_site/` for Cloudflare Pages (security headers and cache times: CSS/JS 1 hour, images 1 week, fonts 1 year). Other hosts ignore it.
 - `src/.nojekyll` is copied to `_site/` so GitHub Pages serves the build without Jekyll processing; other hosts ignore it.
 - These three templates set `eleventyExcludeFromCollections: true`, so they never appear in the sitemap.
 
@@ -65,6 +66,7 @@ No test or lint scripts are defined.
 
 ## Deployment
 - As of 2026-12-19, this repo (tlcoperations/txlightcrew) is not connected to any host or the production site. Pushing does not deploy anything.
+- Cloudflare Pages settings: build command `npm install && npm run build`, output directory `_site`. `.nvmrc` pins Node 22. After the first deploy, check that `/sitemap.xml` `<lastmod>` dates differ by page; if all are the same the clone is shallow, so build with GitHub Actions (`fetch-depth: 0`) and deploy with Wrangler instead.
 - On any host: build command `npm install && npm run build`, publish directory `_site`, full git history (see Sitemap section).
 - After launch: submit `https://texaslightcrew.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
@@ -81,7 +83,7 @@ No test or lint scripts are defined.
 
 ## Known gaps (as of 2026-11-29)
 - `src/` has the homepage, the commercial page, the five area pages and the Projects, About Us, Contact, Services and Christmas light options pages. `/services/` now has a source file (`src/services.njk`).
-- `package-lock.json` is listed in `.gitignore`.
+- `package-lock.json` is committed (removed from `.gitignore` 2026-12-19) so host builds install the same versions.
 
 - Contact details follow the live site: phone 979-436-4278 (Austin-area pages may use (512) 240-9890; see below) and 12850 Old Wellborn Rd, College Station, TX 77845 on every page; email addresses vary by page, so copy them from the matching live page.
 - Exception: the Georgetown/Round Rock/Pflugerville page uses the Austin number (512) 240-9890 in its contact section and JSON-LD, matching the live page (decided 2026-12-19). The footer still shows 979-436-4278.

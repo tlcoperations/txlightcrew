@@ -5,6 +5,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/images");
   // GitHub Pages: serve the build as-is (no Jekyll processing)
   eleventyConfig.addPassthroughCopy("src/.nojekyll");
+  // Cloudflare Pages: response headers (other hosts ignore this file)
+  eleventyConfig.addPassthroughCopy("src/_headers");
 
   // Every page's date (used for <lastmod> in sitemap.xml) comes from its
   // last git commit. Builds need full git history (not a shallow clone).
