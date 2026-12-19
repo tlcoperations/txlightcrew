@@ -30,6 +30,7 @@ No test or lint scripts are defined.
 - `src/index.njk`: homepage
 - `src/commercial-christmas-lighting.njk`: commercial and HOA page (`/commercial-christmas-lighting/`, same URL as the old site); photos in `src/images/commercial/`
 - `src/professional-christmas-light-installation-in-georgetown-round-rock-pflugerville-tx.njk`: Georgetown / Round Rock / Pflugerville area page (live URL kept). Reuses photos from `src/images/commercial/`; page-only photos in `src/images/georgetown/`. Area-page CSS is under "AREA PAGES" at the end of `main.css` (`.area-info`, `.faq`, `.nearby-areas`), reusable for other city pages.
+- `src/christmas-light-options.njk`: Christmas light options page (`/christmas-light-options/`, live URL kept). Illustrations are SVG files in `src/images/options/`, rebuilt from the live page's inline SVGs. Page CSS is under "LIGHT OPTIONS PAGE" at the end of `main.css` (`.options-grid`, `.option-card`).
 - `src/_layouts/base.njk`: base layout, includes inlined critical CSS
 - `src/_includes/`: header, footer, quote modal
 - `src/css/main.css`: full stylesheet
