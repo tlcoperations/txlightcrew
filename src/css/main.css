@@ -1787,3 +1787,9 @@ a:focus-visible {
 .areas-list a:focus-visible { border-color: var(--gold); }
 .areas-list a span { color: var(--text-muted); font-weight: 400; font-size: .93rem; }
 .options-note + .options-note { margin-top: .75rem; }
+
+/* === NAV: tighter spacing while the seven-item desktop nav is narrow (900-1179px) === */
+@media (min-width: 900px) and (max-width: 1179px) {
+  .nav-link { padding: .65rem .5rem; font-size: .95rem; }
+  .nav-cta { margin-left: .25rem; padding: .75rem 1.25rem; }
+}

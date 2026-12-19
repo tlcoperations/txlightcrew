@@ -95,8 +95,8 @@ Done (2026-12-19): the six drafts below, plus About and Projects, are applied; J
 - [x] Jeremy approved (2026-12-19). Georgetown drops "Pflugerville" from the title to fit; it stays in the H1 and description.
 
 ### B4. Link the Christmas light options page
-- [ ] Add `/christmas-light-options/` to the footer "Pages" list and the header (under Services if there's a dropdown, or as its own item). Today only the area pages and Services link to it.
-- [ ] Add a link from the homepage "Our Process & Services" section.
+- [x] Add `/christmas-light-options/` to the footer "Pages" list and the header (under Services if there's a dropdown, or as its own item). Today only the area pages and Services link to it.
+- [x] Add a link from the homepage "Our Process & Services" section.
 
 ### B5. Homepage images
 - [ ] The homepage loads ~4.5 MB of full-size JPGs (`home1.jpg` 468 KB, `home4.jpg` 416 KB, etc.). Convert each to 900px WebP (1200px for the hero) like the other pages, with `width`/`height` set, and update `src/index.njk`.
