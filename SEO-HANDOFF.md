@@ -19,7 +19,7 @@ This plan covers **structured data** and **on-page** fixes only. Content gaps (p
 ## A. Structured data
 
 ### A1. Remove the fake rating (do this first)
-- [ ] `src/index.njk`: delete the `aggregateRating` block (5.0 from 100 ratings) from the `LocalBusiness` node.
+- [x] `src/index.njk`: delete the `aggregateRating` block (5.0 from 100 ratings) from the `LocalBusiness` node.
 - Why: the rating appears nowhere on the page, and Google doesn't allow a business to mark up its own reviews for stars. It's the change most likely to avoid a manual penalty.
 - Don't add `Review` or `AggregateRating` anywhere else unless Jeremy asks for it.
 
