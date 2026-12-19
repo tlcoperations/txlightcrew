@@ -69,7 +69,7 @@ Check each value against the page's visible contact section before committing. T
 - [x] Skip these tags on `noindex` pages if that's simpler.
 
 ### B2. Meta descriptions (keep under ~155 characters)
-Drafts below; Jeremy approves before commit.
+Done (2026-12-19): the six drafts below, plus About and Projects, are applied; Jeremy approved.
 
 | Page | Now | Proposed |
 |---|---|---|
@@ -80,7 +80,7 @@ Drafts below; Jeremy approves before commit.
 | Georgetown | 170 | Christmas light installation for homes and businesses in Georgetown, Round Rock and Pflugerville. Local firefighters hang and take down your lights. (148) |
 | Contact | generic, says "can not" | Call, text or email Texas Light Crew for Christmas light installation in Bryan/College Station, Waco, Temple and the Austin area. Get a free quote. (147) |
 
-- [ ] Also give About and Projects descriptions that name what's on the page (first-responder crew / photo gallery by city).
+- [x] Also give About and Projects descriptions that name what's on the page (first-responder crew / photo gallery by city).
 
 ### B3. Titles
 "TLC" also means a TV network, and the Georgetown title has no brand. These titles came from the live site and the pages already rank, so keep the main keywords and change only the brand part.
@@ -92,7 +92,7 @@ Drafts below; Jeremy approves before commit.
 | Temple | Christmas Light Installation Temple & Belton TX \| TLC | Christmas Lights Temple & Belton TX \| Texas Light Crew (54) |
 | Georgetown | Christmas Lights Georgetown, Round Rock & Pflugerville | Christmas Lights Georgetown & Round Rock \| Texas Light Crew (59) |
 
-- [ ] Jeremy approves. Georgetown drops "Pflugerville" from the title to fit; it stays in the H1 and description.
+- [x] Jeremy approved (2026-12-19). Georgetown drops "Pflugerville" from the title to fit; it stays in the H1 and description.
 
 ### B4. Link the Christmas light options page
 - [ ] Add `/christmas-light-options/` to the footer "Pages" list and the header (under Services if there's a dropdown, or as its own item). Today only the area pages and Services link to it.
