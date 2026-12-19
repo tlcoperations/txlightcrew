@@ -1701,3 +1701,22 @@ a:focus-visible {
 .team-card__body { padding: 1.25rem; }
 .team-card__body h3 { font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; }
 .team-card__body p { font-size: .95rem; color: var(--text-muted); line-height: 1.6; }
+
+/* === CONTACT PAGE (/contact-us/) === */
+.contact-page .contact-item__body p { margin: 0 0 .1rem; }
+.contact-page .contact-item__body a { overflow-wrap: anywhere; }
+.contact-sms { font-size: .85rem; line-height: 1.6; color: var(--text-muted); }
+.contact-sms strong { color: var(--white); }
+.contact-sms a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.contact-quote {
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 768px) { .contact-quote { padding: 2rem; } }
+.contact-quote .section-title { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.contact-quote .btn { align-self: flex-start; }

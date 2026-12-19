@@ -33,6 +33,8 @@ No test or lint scripts are defined.
 - `src/christmas-light-options.njk`: Christmas light options page (`/christmas-light-options/`, live URL kept). Illustrations are SVG files in `src/images/options/`, rebuilt from the live page's inline SVGs. Page CSS is under "LIGHT OPTIONS PAGE" at the end of `main.css` (`.options-grid`, `.option-card`).
 - `src/projects.njk`: Projects gallery (`/projects/`, live URL kept). All 16 photos from the live page's two paginated pages are on one page, converted to 900px WebP in `src/images/projects/`. Page CSS is under "PROJECTS PAGE" at the end of `main.css` (`.projects__intro`, `.showcase--projects` = 4 columns from 900px). The contact section lists the three area phone numbers, as the live page does; no email (the live page shows none).
 - `src/about-us.njk`: About Us page (`/about-us/`, live URL kept). Photos in `src/images/about/`; the gallery reuses three photos from `src/images/projects/`. Page CSS is under "ABOUT PAGE" at the end of `main.css` (`.about-history`, `.values-grid`, `.team-grid`, `.team-card`). Email is bcssales, as on the live page.
+- `src/contact-us.njk`: Contact page (`/contact-us/`, live URL kept). Hero image `src/images/contact/contact-1200.webp` (from the old site's `contact.jpg`). Lists both live emails (bcssales for residential, austinsales for Austin commercial), phone, address and the SMS consent text. Quote buttons open the Jobber pop-up (`data-quote-trigger`); the page has no per-location links of its own. Page CSS is under "CONTACT PAGE" at the end of `main.css`.
+- No links to `/terms/` or `/privacy/` anywhere on the new site (Jeremy's decision, 2026-12-19); the contact page's SMS consent text drops the live "See our SMS Terms and Privacy Policy" sentence.
 - `src/_layouts/base.njk`: base layout, includes inlined critical CSS
 - `src/_includes/`: header, footer, quote modal
 - `src/css/main.css`: full stylesheet
@@ -57,7 +59,7 @@ No test or lint scripts are defined.
 - Render's filesystem is case-sensitive: match filename case exactly.
 
 ## Known gaps (as of 2026-11-29)
-- `src/` has the homepage, the commercial page and the five area pages. The header, footer and modal still link to pages such as `/services/` and `/contact-us/` that have no source file here.
+- `src/` has the homepage, the commercial page, the five area pages and the Projects, About Us and Contact pages. The header, footer and modal still link to `/services/`, which has no source file here.
 - `package-lock.json` is listed in `.gitignore`.
 
 - Contact details follow the live site: phone 979-436-4278 (Austin-area pages may use (512) 240-9890; see below) and 12850 Old Wellborn Rd, College Station, TX 77845 on every page; email addresses vary by page, so copy them from the matching live page.

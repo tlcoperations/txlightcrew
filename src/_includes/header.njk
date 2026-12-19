@@ -28,7 +28,7 @@
       <li><a href="/services/" class="nav-link">Services</a></li>
       <li><a href="/projects/" class="nav-link"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a></li>
       <li><a href="/about-us/" class="nav-link"{% if page.url == "/about-us/" %} aria-current="page"{% endif %}>About</a></li>
-      <li><a href="/contact-us/" class="nav-link">Contact</a></li>
+      <li><a href="/contact-us/" class="nav-link"{% if page.url == "/contact-us/" %} aria-current="page"{% endif %}>Contact</a></li>
     </ul>
     <button class="btn btn--primary nav-cta" id="header-quote-btn" aria-haspopup="dialog">Get a Free Quote</button>
   </nav>
