@@ -55,6 +55,7 @@ No test or lint scripts are defined.
 - `<lastmod>` comes from each page's last git commit (`addGlobalData("date", "git Last Modified")` in `.eleventy.js`). The build must have full git history: on GitHub Actions use `actions/checkout` with `fetch-depth: 0`; with a shallow clone every page gets the same date. Check Cloudflare Pages' clone depth if building there.
 - `src/404.njk` builds `/404.html` (see "SEO work in progress").
 - `src/robots.njk` builds `/robots.txt`, which allows everything and points to the sitemap.
+- `src/llms.njk` builds `/llms.txt` (summary and page links for AI tools). It is hand-written, so update it when pages are added, removed or renamed, or when phone numbers or service areas change.
 - `src/redirects.njk` + `src/_data/redirects.json`: each `{ "from", "to" }` entry builds an HTML page at the old URL with an instant meta refresh, a canonical link to the new URL and `noindex`. Works on any static host. When you move a page, change its `permalink` and add an entry here. (Hosts' own 301 rules, e.g. a Cloudflare `_redirects` file, could be added later, but the build must not rely on them.)
 - `src/_headers` is copied to `_site/` for Cloudflare Pages (security headers and cache times: CSS/JS 1 hour, images 1 week, fonts 1 year). Other hosts ignore it.
 - `src/.nojekyll` is copied to `_site/` so GitHub Pages serves the build without Jekyll processing; other hosts ignore it.
