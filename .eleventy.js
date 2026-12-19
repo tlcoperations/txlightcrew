@@ -3,6 +3,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/images");
+  // Homepage hero video (only the compressed file; the original stays out of the build)
+  eleventyConfig.addPassthroughCopy("src/video/hero.mp4");
   // GitHub Pages: serve the build as-is (no Jekyll processing)
   eleventyConfig.addPassthroughCopy("src/.nojekyll");
   // Cloudflare Pages: response headers (other hosts ignore this file)
