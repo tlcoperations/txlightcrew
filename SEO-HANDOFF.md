@@ -54,7 +54,7 @@ Check each value against the page's visible contact section before committing. T
 - [x] (Jeremy unsure, so hours are removed from the structured data; question added to AGENTS.md) Ask Jeremy whether Mon–Sat 8:00–18:00 is right for every location and matches the Google profiles. If yes, put it on the location nodes and show the hours on the contact page. If unsure, remove `openingHoursSpecification` rather than guess.
 
 ### A4. FAQ sections for Temple and Waco
-- [ ] Add a "Common questions" section and matching `FAQPage` JSON-LD to `professional-christmas-light-installation-in-temple-tx.njk` and `...-waco-tx.njk`, styled like the BCS page (`.faq`).
+- [x] Add a "Common questions" section and matching `FAQPage` JSON-LD to `professional-christmas-light-installation-in-temple-tx.njk` and `...-waco-tx.njk`, styled like the BCS page (`.faq`).
 - Use only facts already on the site: areas served (from the page), whether they light businesses/HOAs (yes, link to the commercial page), when to book (installs start mid-October; discounts before October 15).
 - The visible questions and answers must match the JSON-LD word for word.
 - Jeremy reviews the wording before commit.
