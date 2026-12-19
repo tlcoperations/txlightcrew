@@ -1676,3 +1676,28 @@ a:focus-visible {
   .showcase .lightbox-trigger:hover img,
   .gallery-item:hover img { transform: none; }
 }
+
+/* === ABOUT PAGE (/about-us/) === */
+.about-history { max-width: 780px; display: flex; flex-direction: column; gap: 1.25rem; }
+.about-history .section-lead { max-width: none; }
+.about-history a,
+.team-card a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.quote-block__text p + p { margin-top: 1rem; }
+.values-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
+@media (min-width: 768px) {
+  .values-grid { grid-template-columns: 1fr 1fr; }
+}
+.team-grid { list-style: none; display: grid; gap: 1.25rem; margin-top: 2rem; }
+@media (min-width: 768px) {
+  .team-grid { grid-template-columns: repeat(3, 1fr); align-items: start; }
+}
+.team-card {
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.team-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.team-card__body { padding: 1.25rem; }
+.team-card__body h3 { font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; }
+.team-card__body p { font-size: .95rem; color: var(--text-muted); line-height: 1.6; }
