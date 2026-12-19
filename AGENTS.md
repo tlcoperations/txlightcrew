@@ -58,6 +58,10 @@ No test or lint scripts are defined.
 - `src/.nojekyll` is copied to `_site/` so GitHub Pages serves the build without Jekyll processing; other hosts ignore it.
 - These three templates set `eleventyExcludeFromCollections: true`, so they never appear in the sitemap.
 
+## Git workflow
+- Jeremy is the only developer: commit directly to `main` (no feature branches or pull requests needed). Pull before starting work.
+- Commit author: Jeremy Tarpley <jeremytarpley@tamu.edu>.
+
 ## Deployment
 - As of 2026-12-19, this repo (tlcoperations/txlightcrew) is not connected to any host or the production site. Pushing does not deploy anything.
 - On any host: build command `npm install && npm run build`, publish directory `_site`, full git history (see Sitemap section).
