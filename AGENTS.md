@@ -96,7 +96,7 @@ No test or lint scripts are defined.
 - Used on: homepage Portfolio (`work`) and event photos (`events`), commercial page (`commercial`, both showcase rows), the five area pages' Portfolio (`work`), and `/projects/` (`projects`), `/services/` (one group per service). Not used on the "What We Light" service cards or team photos.
 
 ## SEO work in progress (2026-12-19)
-- `SEO-HANDOFF.md` is the task list for the structured data and on-page fixes from the 2026-12-19 SEO/AEO review. Follow it, tick items off, and delete it when done.
+- The 2026-12-19 structured data and on-page fixes (`SEO-HANDOFF.md`) are done and the file is deleted; see git history. What is left is under "Still open" below.
 - `src/404.njk` builds `/404.html` (GitHub Pages and Cloudflare Pages serve it for missing URLs). Keep its links and assets root-relative. Front matter `noindex: true` (any page) makes `base.njk` output `noindex, follow` and drop the canonical and `og:url` tags; 404 also sets `sitemapExclude` and `eleventyExcludeFromCollections`.
 
 ### Content gaps to discuss with Jeremy (don't build until decided)
@@ -105,6 +105,18 @@ These came out of the AEO/AI-search review. Each needs a business decision or fa
 - **Permanent lighting:** the homepage mentions permanent holiday lighting in one sentence and there is no page for it. If Texas Light Crew sells it, it needs its own page.
 - **Combined FAQ:** key facts are scattered across pages (October 15 discount, when lights come down, customers own their lights, 3-year warranty, 48-hour response, HOA rules, insurance). Decide where a single answer-first FAQ goes (homepage, Services, or its own page) and confirm each answer.
 - **Projects captions:** `/projects/` has about 400 words. Add a short caption per photo (city and light type)? Needs the city for each photo.
+
+### Structured data model (2026-12-19)
+- The homepage defines the company once: `Organization` with `@id` `https://texaslightcrew.com/#organization` (plus `WebSite` and `Service`). Never add `Review` or `AggregateRating` markup unless Jeremy asks.
+- Each of the five area pages defines its own `LocalBusiness` node, `@id` `<page URL>#location`, with `parentOrganization` pointing at `#organization`, that page's own phone, email, `areaServed`, `image` and `hasMap` (Google profile). Its `Service` node's `provider` points at that `#location`. Per-location contact details stay in each page's JSON-LD and front matter, not in a shared data file.
+- Pages that aren't about one area (About, Contact, Services, Projects, Options, Commercial) just reference `#organization`. The Contact page also defines a small `Organization` node holding the `contactPoint` list.
+- Keep each page's `areaServed` in step with the cities its visible text names. FAQ sections (BCS, Georgetown, Leander, Temple, Waco) must match their `FAQPage` JSON-LD word for word.
+- Homepage images are WebP in `src/images/home/` (shared with the area and commercial pages). Keep existing `width`/`height` attributes; the CSS crops to them.
+
+### Still open
+- Old live URLs with no page on the new site: `/professional-christmas-light-installation-in-college-station-tx/` (indexed; redirect to the BCS page), `/free-quote/` (build or redirect). Add entries to `src/_data/redirects.json` once Jeremy decides. (`/privacy/` and `/terms/`: decided to drop the links, see Structure.)
+- Header check: the new "Light Options" item makes the desktop nav seven items. `main.css` tightens its spacing from 900 to 1179px, but nobody has looked at it in a browser at those widths. Check before launch.
+- After launch, point each Google Business Profile's website link at its own area page.
 
 ### Questions to ask the owner
 - **Opening hours:** the old homepage markup said Mon-Sat 8:00-18:00, but nobody has confirmed it. It was removed from the structured data (2026-12-19). If confirmed for each location and the Google profiles, add `openingHoursSpecification` to the `#location` nodes and show the hours on the contact page.
