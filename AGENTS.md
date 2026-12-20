@@ -67,6 +67,7 @@ No test or lint scripts are defined.
 - Commit author: Jeremy Tarpley <jeremytarpley@tamu.edu>.
 
 ## Deployment
+- `wrangler.jsonc` deploys `_site` as a Cloudflare Worker with static assets, named `txlightcrew-11ty` (test copy at https://txlightcrew-11ty.jeremytarpley.workers.dev/ from the jeremytarpley/txlightcrew-11ty repo). Run `npm run build` first, then `npx wrangler deploy`. `not_found_handling: "404-page"` serves `/404.html` for missing URLs; `_headers` and `_redirects` in `_site/` work with Workers static assets too.
 - As of 2026-12-19, this repo (tlcoperations/txlightcrew) is not connected to any host or the production site. Pushing does not deploy anything.
 - Cloudflare Pages settings: build command `npm install && npm run build`, output directory `_site`. `.nvmrc` pins Node 22. After the first deploy, check that `/sitemap.xml` `<lastmod>` dates differ by page; if all are the same the clone is shallow, so build with GitHub Actions (`fetch-depth: 0`) and deploy with Wrangler instead.
 - On any host: build command `npm install && npm run build`, publish directory `_site`, full git history (see Sitemap section).
