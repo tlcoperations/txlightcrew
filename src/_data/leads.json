@@ -1,0 +1,54 @@
+{
+  "tracking": {
+    "liveHosts": [
+      "texaslightcrew.com",
+      "www.texaslightcrew.com"
+    ],
+    "gtmId": "GTM-PPD2H27",
+    "adsId": "AW-17661000542",
+    "adsConversionLabel": "KBBUCIy93oIdEN72teVB",
+    "metaPixelId": "1889527535368715"
+  },
+  "markets": [
+    {
+      "key": "BCS",
+      "hubId": "d4e5bf6d",
+      "form": "https://clienthub.getjobber.com/hubs/d4e5bf6d-6f69-4d37-8a18-8976df3fe6ab/public/requests/373592/new",
+      "label": "Bryan / College Station",
+      "area": "Brazos County & surrounding areas",
+      "icon": "🏠"
+    },
+    {
+      "key": "Leander",
+      "hubId": "a00d43aa",
+      "form": "https://clienthub.getjobber.com/hubs/a00d43aa-4ff5-4edc-b4b2-79460ae05a37/public/requests/420790/new",
+      "label": "Cedar Park, Pflugerville, Round Rock, Leander, Liberty Hill & Georgetown",
+      "area": "Residential services — Austin area",
+      "icon": "🏡"
+    },
+    {
+      "key": "Waco",
+      "hubId": "ae22799a",
+      "form": "https://clienthub.getjobber.com/hubs/ae22799a-c6ab-4611-957e-ab0d1de1f856/public/requests/423417/new",
+      "label": "Waco",
+      "area": "McLennan County & surrounding areas",
+      "icon": "🌟"
+    },
+    {
+      "key": "Temple",
+      "hubId": "633ee466",
+      "form": "https://clienthub.getjobber.com/hubs/633ee466-970e-4583-b981-4c063e904983/public/requests/5213108/new",
+      "label": "Temple / Belton / Salado",
+      "area": "Bell County & surrounding areas",
+      "icon": "🎄"
+    },
+    {
+      "key": "Austin Commercial",
+      "hubId": "44eed20a",
+      "form": "https://clienthub.getjobber.com/hubs/44eed20a-ec0e-43f9-8e09-f3449c7309ce/public/requests/1434721/new",
+      "label": "Commercial Lighting",
+      "area": "Businesses, offices & commercial properties",
+      "icon": "🏢"
+    }
+  ]
+}

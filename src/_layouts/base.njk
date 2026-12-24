@@ -91,10 +91,13 @@
   <link rel="preload" href="/css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/main.css"></noscript>
 
+  {% include "tracking.njk" %}
+
   <!-- Schema.org JSON-LD -->
   
 </head>
-<body>
+<body{% if market %} data-market="{{ market }}"{% endif %}{% if quoteChoices %} data-quote-choices="{{ quoteChoices | join(",") }}"{% endif %}>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ leads.tracking.gtmId }}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   {% include "header.njk" %}
@@ -108,6 +111,8 @@
   <!-- Quote modal -->
   {% include "quote-modal.njk" %}
 
+  <script type="application/json" id="tlc-leads">{{ leads | dump | safe }}</script>
+  <script src="/js/leads.js" defer></script>
   <script src="/js/main.js" defer></script>
 </body>
 </html>

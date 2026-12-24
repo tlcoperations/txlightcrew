@@ -4,7 +4,8 @@
   "description": "Texas Light Crew - Professional Christmas Light Installation",
   "scripts": {
     "start": "npx @11ty/eleventy --serve",
-    "build": "npx @11ty/eleventy"
+    "build": "npx @11ty/eleventy",
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"

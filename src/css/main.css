@@ -1340,6 +1340,7 @@ a:focus-visible {
 @media (min-width: 700px) {
   .quote-options { display: grid; grid-template-columns: 1fr 1fr; }
   .quote-options > li { display: flex; }
+  .quote-options > li[hidden] { display: none; }
   .quote-options > li > .quote-option { flex: 1; }
   .quote-options > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }

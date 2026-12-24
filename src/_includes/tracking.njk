@@ -1,0 +1,38 @@
+{# Google Tag Manager, Google Ads and Meta Pixel. IDs are in src/_data/leads.json.
+   The outside scripts load only on the live domain, so previews don't pollute reports. #}
+<script>
+(function () {
+  var cfg = {{ leads.tracking | dump | safe }};
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  if (cfg.liveHosts.indexOf(location.hostname) === -1) return;
+
+  function load(src) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+
+  // Google Tag Manager (GA4 and phone-click tracking are set up inside it)
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  load('https://www.googletagmanager.com/gtm.js?id=' + cfg.gtmId);
+
+  // Google Ads
+  window.gtag('js', new Date());
+  window.gtag('config', cfg.adsId);
+  load('https://www.googletagmanager.com/gtag/js?id=' + cfg.adsId);
+
+  // Meta (Facebook / Instagram) Pixel
+  var fbq = window.fbq = window._fbq = function () {
+    fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+  };
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = '2.0';
+  fbq.queue = [];
+  load('https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', cfg.metaPixelId);
+  fbq('track', 'PageView');
+})();
+</script>

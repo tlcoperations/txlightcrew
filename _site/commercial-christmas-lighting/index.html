@@ -91,10 +91,50 @@
   <link rel="preload" href="/css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/main.css"></noscript>
 
+  
+<script>
+(function () {
+  var cfg = {"liveHosts":["texaslightcrew.com","www.texaslightcrew.com"],"gtmId":"GTM-PPD2H27","adsId":"AW-17661000542","adsConversionLabel":"KBBUCIy93oIdEN72teVB","metaPixelId":"1889527535368715"};
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  if (cfg.liveHosts.indexOf(location.hostname) === -1) return;
+
+  function load(src) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+
+  // Google Tag Manager (GA4 and phone-click tracking are set up inside it)
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  load('https://www.googletagmanager.com/gtm.js?id=' + cfg.gtmId);
+
+  // Google Ads
+  window.gtag('js', new Date());
+  window.gtag('config', cfg.adsId);
+  load('https://www.googletagmanager.com/gtag/js?id=' + cfg.adsId);
+
+  // Meta (Facebook / Instagram) Pixel
+  var fbq = window.fbq = window._fbq = function () {
+    fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+  };
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = '2.0';
+  fbq.queue = [];
+  load('https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', cfg.metaPixelId);
+  fbq('track', 'PageView');
+})();
+</script>
+
+
   <!-- Schema.org JSON-LD -->
   
 </head>
-<body>
+<body data-quote-choices="Austin Commercial,BCS">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPD2H27" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="site-header" id="site-header" role="banner">
@@ -542,8 +582,9 @@
     </div>
     <ul class="quote-options" role="list">
       <li>
-        <a href="https://clienthub.getjobber.com/client_hubs/d4e5bf6d-6f69-4d37-8a18-8976df3fe6ab/public/work_request/new?source=website"
+        <a href="https://clienthub.getjobber.com/hubs/d4e5bf6d-6f69-4d37-8a18-8976df3fe6ab/public/requests/373592/new?source=website"
            class="quote-option"
+           data-market="BCS"
            target="_blank" rel="noopener noreferrer">
           <span class="quote-option__icon" aria-hidden="true">🏠</span>
           <span class="quote-option__text">
@@ -554,8 +595,9 @@
         </a>
       </li>
       <li>
-        <a href="https://clienthub.getjobber.com/client_hubs/a00d43aa-4ff5-4edc-b4b2-79460ae05a37/public/work_request/new?source=website"
+        <a href="https://clienthub.getjobber.com/hubs/a00d43aa-4ff5-4edc-b4b2-79460ae05a37/public/requests/420790/new?source=website"
            class="quote-option"
+           data-market="Leander"
            target="_blank" rel="noopener noreferrer">
           <span class="quote-option__icon" aria-hidden="true">🏡</span>
           <span class="quote-option__text">
@@ -566,8 +608,9 @@
         </a>
       </li>
       <li>
-        <a href="https://clienthub.getjobber.com/client_hubs/ae22799a-c6ab-4611-957e-ab0d1de1f856/public/work_request/new?source=website"
+        <a href="https://clienthub.getjobber.com/hubs/ae22799a-c6ab-4611-957e-ab0d1de1f856/public/requests/423417/new?source=website"
            class="quote-option"
+           data-market="Waco"
            target="_blank" rel="noopener noreferrer">
           <span class="quote-option__icon" aria-hidden="true">🌟</span>
           <span class="quote-option__text">
@@ -578,8 +621,9 @@
         </a>
       </li>
       <li>
-        <a href="https://clienthub.getjobber.com/hubs/633ee466-970e-4583-b981-4c063e904983/public/requests/5213108/new"
+        <a href="https://clienthub.getjobber.com/hubs/633ee466-970e-4583-b981-4c063e904983/public/requests/5213108/new?source=website"
            class="quote-option"
+           data-market="Temple"
            target="_blank" rel="noopener noreferrer">
           <span class="quote-option__icon" aria-hidden="true">🎄</span>
           <span class="quote-option__text">
@@ -590,8 +634,9 @@
         </a>
       </li>
       <li>
-        <a href="https://clienthub.getjobber.com/client_hubs/44eed20a-ec0e-43f9-8e09-f3449c7309ce/public/work_request/new?source=website"
+        <a href="https://clienthub.getjobber.com/hubs/44eed20a-ec0e-43f9-8e09-f3449c7309ce/public/requests/1434721/new?source=website"
            class="quote-option"
+           data-market="Austin Commercial"
            target="_blank" rel="noopener noreferrer">
           <span class="quote-option__icon" aria-hidden="true">🏢</span>
           <span class="quote-option__text">
@@ -607,6 +652,8 @@
 </dialog>
 
 
+  <script type="application/json" id="tlc-leads">{"tracking":{"liveHosts":["texaslightcrew.com","www.texaslightcrew.com"],"gtmId":"GTM-PPD2H27","adsId":"AW-17661000542","adsConversionLabel":"KBBUCIy93oIdEN72teVB","metaPixelId":"1889527535368715"},"markets":[{"key":"BCS","hubId":"d4e5bf6d","form":"https://clienthub.getjobber.com/hubs/d4e5bf6d-6f69-4d37-8a18-8976df3fe6ab/public/requests/373592/new","label":"Bryan / College Station","area":"Brazos County & surrounding areas","icon":"🏠"},{"key":"Leander","hubId":"a00d43aa","form":"https://clienthub.getjobber.com/hubs/a00d43aa-4ff5-4edc-b4b2-79460ae05a37/public/requests/420790/new","label":"Cedar Park, Pflugerville, Round Rock, Leander, Liberty Hill & Georgetown","area":"Residential services — Austin area","icon":"🏡"},{"key":"Waco","hubId":"ae22799a","form":"https://clienthub.getjobber.com/hubs/ae22799a-c6ab-4611-957e-ab0d1de1f856/public/requests/423417/new","label":"Waco","area":"McLennan County & surrounding areas","icon":"🌟"},{"key":"Temple","hubId":"633ee466","form":"https://clienthub.getjobber.com/hubs/633ee466-970e-4583-b981-4c063e904983/public/requests/5213108/new","label":"Temple / Belton / Salado","area":"Bell County & surrounding areas","icon":"🎄"},{"key":"Austin Commercial","hubId":"44eed20a","form":"https://clienthub.getjobber.com/hubs/44eed20a-ec0e-43f9-8e09-f3449c7309ce/public/requests/1434721/new","label":"Commercial Lighting","area":"Businesses, offices & commercial properties","icon":"🏢"}]}</script>
+  <script src="/js/leads.js" defer></script>
   <script src="/js/main.js" defer></script>
 </body>
 </html>

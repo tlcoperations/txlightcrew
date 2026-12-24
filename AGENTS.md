@@ -1,30 +1,48 @@
 # Texas Light Crew website
 
-Shared notes for people and AI agents. Update this file when commands, structure or deployment change.
+Instructions for AI agents and people working on this site. Keep this file current when commands, structure or hosting change. The plain-English guide for the owner is `OWNER-GUIDE.md`.
 
 ## Overview
-- Static site for Texas Light Crew (Christmas and holiday light installation in Central Texas).
-- Main goal: lead generation through quote requests.
+- Static site for Texas Light Crew (Christmas and holiday light installation in Central Texas), staffed by local first responders.
+- Main goal: leads through Jobber quote requests.
+- Production address: https://texaslightcrew.com. Priorities: easy to use for shoppers, SEO and AI-search visibility, accessibility.
+
+## Rules for agents
+- The person you are helping may not be a developer. Explain changes in plain English.
+- Never invent business facts: prices, discounts, dates, warranty terms, insurance, service towns, reviews, statistics or hours. Ask.
+- Show a local preview and get the owner's OK before publishing.
+- Run `npm run check` before every commit. Fix all errors.
+- Do not change tracking IDs or Jobber form addresses unless the owner asks, then test the quote buttons.
+- Do not rename or delete a page without adding a redirect.
+- Never put passwords, API keys or tokens in this repo.
 
 ## Tech stack
-- Eleventy 3 (`@11ty/eleventy`), Node 18 or later
-- Nunjucks templates, plain CSS, vanilla JavaScript
-- Quote requests link to Jobber client hubs (`src/_includes/quote-modal.njk`)
-- Hosting not decided (GitHub Pages or Cloudflare Pages likely; Render was the earlier plan). The build must not depend on any host's features: Eleventy generates everything the site needs, including sitemap, robots.txt and redirects.
-
-## Locations
-- Local folder (Jeremy's Mac): `/Users/jeremytarpley/Documents/Github/txlightcrew`
-- GitHub: https://github.com/tlcoperations/txlightcrew
-- Render URL: https://txlightcrew.onrender.com/ (not connected to this repo yet)
-- `package.json` still uses the name `txlightcrew-11ty`. A separate local folder with that name also exists; it is not the one described here.
+- Eleventy 3, Node 18 or later (`.nvmrc` pins 22), Nunjucks, plain CSS, vanilla JavaScript.
+- Hosting is not decided (Cloudflare or GitHub Pages likely). The build must not depend on a host's features.
+- Repository: https://github.com/tlcoperations/txlightcrew
 
 ## Commands
 ```bash
-npm install      # install dependencies
-npm start        # dev server at http://localhost:8080
+npm install      # once, and after dependency changes
+npm start        # preview at http://localhost:8080
+npm run check    # pre-publish checks (does not touch _site/)
 npm run build    # production build to _site/
 ```
-No test or lint scripts are defined.
+
+## Skills
+Task instructions are in `.agents/skills/` (`.claude/skills` links to it):
+- `update-content`: text, stats, contact details, FAQs, photos
+- `add-page`: new city or service page
+- `seasonal-refresh`: yearly update before the selling season
+- `seo-check`: monthly search and AI-search review
+
+## Quotes and tracking
+- `src/_data/leads.json` holds each market's Jobber form and the Google Tag Manager, Google Ads and Meta Pixel IDs.
+- A page with `market: <key>` in front matter sends every quote button straight to that form. Other pages open the pop-up. `quoteChoices:` limits the pop-up (commercial page).
+- `src/js/leads.js` tags the form address with the visitor's source (Google ad, Meta ad or website), records `quote_click` and the Google Ads conversion, and sends Meta `QuoteClick`. The Meta "Lead" event is sent by Zapier when Jobber receives a request; that is configured outside this repo.
+- Tracking scripts load only on texaslightcrew.com, so local and test copies record nothing.
+- GA4 and phone-number click tracking are configured inside Tag Manager. Its phone trigger matches link text containing "4278", so only the College Station number is counted.
+- Tag Manager also has click triggers for `.get_quote` CSS classes. `leads.js` handles quote clicks before they reach it, as the WordPress script did.
 
 ## Structure
 - `src/index.njk`: homepage
@@ -35,7 +53,7 @@ No test or lint scripts are defined.
 - `src/services.njk`: Services page (`/services/`, live URL kept). One section per live service (front roofline, full roof outline, lighted wreaths, driveways/paths, wedding/backyard/event), each a photo row with the lightbox, then "Areas We Serve" links and a contact section with both live emails (bcssales residential, austinsales + (512) 240-9890 commercial). Reuses photos from `src/images/projects/`; page-only photos are 900px WebP in `src/images/services/`. Page CSS is under "SERVICES PAGE" at the end of `main.css` (`.service-block`, `.showcase--five`, `.areas-list`). The live hero has no photo; the new one uses the stone-home photo like other pages.
 - `src/about-us.njk`: About Us page (`/about-us/`, live URL kept). Photos in `src/images/about/`; the gallery reuses three photos from `src/images/projects/`. Page CSS is under "ABOUT PAGE" at the end of `main.css` (`.about-history`, `.values-grid`, `.team-grid`, `.team-card`). Email is bcssales, as on the live page.
 - `src/contact-us.njk`: Contact page (`/contact-us/`, live URL kept). Hero image `src/images/contact/contact-1200.webp` (from the old site's `contact.jpg`). Lists both live emails (bcssales for residential, austinsales for Austin commercial), phone, address and the SMS consent text. Quote buttons open the Jobber pop-up (`data-quote-trigger`); the page has no per-location links of its own. Page CSS is under "CONTACT PAGE" at the end of `main.css`.
-- `src/privacy.njk` and `src/terms.njk`: Privacy Policy (`/privacy/`) and SMS/website Terms & Conditions (`/terms/`), live URLs kept, text copied verbatim from the live pages (both "Last updated: September 23, 2026"). No hero; the article uses `.legal` classes ("LEGAL PAGES" at the end of `main.css`). The footer's bottom bar (`.footer-legal` in `footer.njk`) links to both on every page (added 2026-12-19, replacing the earlier decision to leave them off). The contact page's SMS consent text still omits the live "See our SMS Terms and Privacy Policy" sentence; add the links there if wanted.
+- `src/privacy.njk` and `src/terms.njk`: Privacy Policy (`/privacy/`) and SMS/website Terms & Conditions (`/terms/`), live URLs kept, text copied verbatim from the live pages (both "Last updated: September 23, 2026"). No hero; the article uses `.legal` classes ("LEGAL PAGES" at the end of `main.css`). The footer's bottom bar (`.footer-legal` in `footer.njk`) links to both on every page. The contact page's SMS consent text still omits the live "See our SMS Terms and Privacy Policy" sentence; add the links there if wanted.
 - Homepage hero video: `src/video/hero.mp4` (1280px wide, no audio, about 1.3 MB, re-encoded from the live site's `Christmas-light-installation-h264.mp4`, which stays in `src/video/` but is not copied to the build). The `<video id="hero-video">` sits under the hero image in `index.njk`; `main.js` ("HERO VIDEO") starts it after page load, skips it for reduced-motion, Save-Data, 3G-or-slower and low-bandwidth (Chromium-only checks) visitors, falls back to the photo if it can't play through within 4 seconds or stalls twice in the first 10 seconds, and shows a pause/play button (WCAG 2.2.2). The hero image stays as the LCP image and fallback.
 - `src/_layouts/base.njk`: base layout, includes inlined critical CSS. Social share image tags (`og:image`, `twitter:image`) default to `src/images/social/default-1200x630.jpg`; a page can set front matter `ogImage` (root-relative path), `ogImageAlt`, `ogImageWidth`, `ogImageHeight` to override. Skipped on `noindex` pages.
 - `src/_includes/`: header, footer, quote modal
@@ -49,12 +67,15 @@ No test or lint scripts are defined.
 - `src/_includes/values.njk`: "Benefits & Values" section, shared by the commercial page and the five area pages. Edit the text once there.
 - `src/_includes/process-residential.njk`: residential "How It Works" steps for the five area pages. Front matter `bookingNote: true` shows the "Installs start mid-October" note (BCS, Georgetown, Leander); `processTitle` overrides the heading (Georgetown says "home or business"). The homepage and commercial page keep their own process steps.
 - `src/_includes/stats.njk`: the shared stats grid (`<dl class="stats-grid">`), used on the homepage, commercial page and all area pages. Each page keeps its own `<section class="stats-bar">` wrapper and optional heading. In body text use `{{ stats.years.number }}`, `{{ stats.jobs.number }}` etc. rather than typing numbers.
+- `src/_data/leads.json`: Jobber quote forms per market and tracking IDs (see "Quotes and tracking"). The quote pop-up is built from it.
+- `src/_includes/tracking.njk`, `src/js/leads.js`: tracking tags and quote routing.
+- `scripts/check.mjs`: pre-publish checks (`npm run check`).
 - `src/_data/site.json`: site name and production URL (`https://texaslightcrew.com`). Use `{{ site.url }}` for absolute URLs in new templates.
 
 ## Sitemap, robots.txt and redirects (generated by Eleventy, host-independent)
 - `src/sitemap.njk` builds `/sitemap.xml` from `collections.all` on every build, so added, moved or removed pages update automatically. To leave a page out, add `sitemapExclude: true` to its front matter (pages with `permalink: false` are skipped anyway).
 - `<lastmod>` comes from each page's last git commit (`addGlobalData("date", "git Last Modified")` in `.eleventy.js`). The build must have full git history: on GitHub Actions use `actions/checkout` with `fetch-depth: 0`; with a shallow clone every page gets the same date. Check Cloudflare Pages' clone depth if building there.
-- `src/404.njk` builds `/404.html` (see "SEO work in progress").
+- `src/404.njk` builds `/404.html` (front matter `noindex: true`; keep its links root-relative).
 - `src/robots.njk` builds `/robots.txt`, which allows everything and points to the sitemap.
 - `src/llms.njk` builds `/llms.txt` (summary and page links for AI tools). It is hand-written, so update it when pages are added, removed or renamed, or when phone numbers or service areas change.
 - `src/redirects.njk` + `src/_data/redirects.json`: each `{ "from", "to" }` entry builds an HTML page at the old URL with an instant meta refresh, a canonical link to the new URL and `noindex`. Works on any static host. When you move a page, change its `permalink` and add an entry here. `src/_redirects` adds real 301s for Cloudflare Pages (same entries, copied to `_site/`). When you add a redirect, add it to both files; the build must not rely on `_redirects` alone.
@@ -62,36 +83,22 @@ No test or lint scripts are defined.
 - `src/.nojekyll` is copied to `_site/` so GitHub Pages serves the build without Jekyll processing; other hosts ignore it.
 - These three templates set `eleventyExcludeFromCollections: true`, so they never appear in the sitemap.
 
-## Git workflow
-- Jeremy is the only developer: commit directly to `main` (no feature branches or pull requests needed). Pull before starting work.
-- Commit author: Jeremy Tarpley <jeremytarpley@tamu.edu>.
-
-## Deployment
-- `wrangler.jsonc` deploys `_site` as a Cloudflare Worker with static assets, named `txlightcrew-11ty` (test copy at https://txlightcrew-11ty.jeremytarpley.workers.dev/ from the jeremytarpley/txlightcrew-11ty repo). Run `npm run build` first, then `npx wrangler deploy`. `not_found_handling: "404-page"` serves `/404.html` for missing URLs; `_headers` and `_redirects` in `_site/` work with Workers static assets too.
-- As of 2026-12-19, this repo (tlcoperations/txlightcrew) is not connected to any host or the production site. Pushing does not deploy anything.
-- Cloudflare Pages settings: build command `npm install && npm run build`, output directory `_site`. `.nvmrc` pins Node 22. After the first deploy, check that `/sitemap.xml` `<lastmod>` dates differ by page; if all are the same the clone is shallow, so build with GitHub Actions (`fetch-depth: 0`) and deploy with Wrangler instead.
-- On any host: build command `npm install && npm run build`, publish directory `_site`, full git history (see Sitemap section).
-- After launch: submit `https://texaslightcrew.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
-
 ## Conventions
 - Keep the live WordPress site's URLs for every page (e.g. `/about-us/`, `/contact-us/`, `/services/`, `/projects/`, `/terms/`, `/free-quote/`, `/professional-christmas-light-installation-in-<area>-tx/`). Set `permalink:` in front matter to match. Redirect only when a change is deliberate.
-- `/austin-leander/` has been split to match the live site: header and footer now link to the Georgetown/Round Rock/Pflugerville page and to `/professional-christmas-light-installation-in-leander-tx/` (Leander page not built yet).
 - Mobile-first. Desktop navigation styles start at 900px.
 - Meet WCAG 2.1 AA: semantic HTML, visible focus states, alt text, accessible nav and modal.
-- No external CDN resources.
+- No external CDN resources for design or function. The only outside scripts are the tracking tags in `tracking.njk`.
 - Keep CSS and JS from blocking rendering; lazy-load below-fold images.
 - Some styles are duplicated in the critical CSS in `base.njk`. Check both places when changing above-the-fold styles.
-- The quote modal is sized to open without a scrollbar from 1920x1080 down to 360x640 (two-column options from 700px wide; the intro sentence hides below 700px tall). Re-check those sizes if you add an area to `quote-modal.njk`.
+- The quote modal is sized to open without a scrollbar from 1920x1080 down to 360x640 (two-column options from 700px wide; the intro sentence hides below 700px tall). Re-check those sizes if you add a market to `leads.json`.
 - Hosting filesystems are case-sensitive: match filename case exactly.
 
-## Known gaps (as of 2026-11-29)
-- `src/` has the homepage, the commercial page, the five area pages and the Projects, About Us, Contact, Services and Christmas light options pages. `/services/` now has a source file (`src/services.njk`).
-- `package-lock.json` is committed (removed from `.gitignore` 2026-12-19) so host builds install the same versions.
-
-- Contact details follow the live site: phone 979-436-4278 (Austin-area pages may use (512) 240-9890; see below) and 12850 Old Wellborn Rd, College Station, TX 77845 on every page; email addresses vary by page, so copy them from the matching live page.
-- Exception: the Georgetown/Round Rock/Pflugerville page uses the Austin number (512) 240-9890 in its contact section and JSON-LD, matching the live page (decided 2026-12-19). The footer still shows 979-436-4278.
-- The live site's `/projects/page/2/` redirects to `/projects/` (entry in `src/_data/redirects.json`). Add any other old WordPress URLs that won't exist on the new site there too.
-- Stats (decided 2026-12-19): numbers and labels are in `src/_data/stats.json` (11 years, 30+ first responders & firefighters, 96% retention, 1,000+ jobs last year). Edit them only there.
+## Structured data model
+- The homepage defines the company once: `Organization` with `@id` `https://texaslightcrew.com/#organization` (plus `WebSite` and `Service`). Never add `Review` or `AggregateRating` markup unless the owner asks and real, visible reviews back it.
+- Each of the five area pages defines its own `LocalBusiness` node, `@id` `<page URL>#location`, with `parentOrganization` pointing at `#organization`, that page's own phone, email, `areaServed`, `image` and `hasMap` (Google profile). Its `Service` node's `provider` points at that `#location`. Per-location contact details stay in each page's JSON-LD and front matter, not in a shared data file.
+- Pages that aren't about one area (About, Contact, Services, Projects, Options, Commercial) just reference `#organization`. The Contact page also defines a small `Organization` node holding the `contactPoint` list.
+- Keep each page's `areaServed` in step with the cities its visible text names. FAQ sections (BCS, Georgetown, Leander, Temple, Waco) must match their `FAQPage` JSON-LD word for word.
+- Homepage images are WebP in `src/images/home/` (shared with the area and commercial pages). Keep existing `width`/`height` attributes; the CSS crops to them.
 
 ## Photo lightbox
 - Work-photo galleries open a larger view in a lightbox. Add `data-lightbox="<group>"` to a gallery container; `src/js/main.js` ("PHOTO LIGHTBOX") wraps each `<img>` inside it in a button and builds one shared `<dialog>`. Containers with the same group name on a page are browsed together.
@@ -100,40 +107,27 @@ No test or lint scripts are defined.
 - Keyboard: arrows, Home/End, Esc; swipe on touch; clicking outside the photo closes; focus returns to the photo that opened it. CSS is under "PHOTO LIGHTBOX" at the end of `main.css`.
 - Used on: homepage Portfolio (`work`) and event photos (`events`), commercial page (`commercial`, both showcase rows), the five area pages' Portfolio (`work`), and `/projects/` (`projects`), `/services/` (one group per service). Not used on the "What We Light" service cards or team photos.
 
-## SEO work in progress (2026-12-19)
-- The 2026-12-19 structured data and on-page fixes (`SEO-HANDOFF.md`) are done and the file is deleted; see git history. What is left is under "Still open" below.
-- `src/404.njk` builds `/404.html` (GitHub Pages and Cloudflare Pages serve it for missing URLs). Keep its links and assets root-relative. Front matter `noindex: true` (any page) makes `base.njk` output `noindex, follow` and drop the canonical and `og:url` tags; 404 also sets `sitemapExclude` and `eleventyExcludeFromCollections`.
+## Publishing
+- This repo is not connected to a host yet, so pushing does not publish anything. Update this section when it is.
+- Host settings: build command `npm install && npm run build`, publish directory `_site`, full git history (see Sitemap section).
+- `wrangler.jsonc` can deploy `_site` as a Cloudflare Worker (`npx wrangler deploy` after a build). Its name, `txlightcrew-11ty`, was used for a test copy.
+- `_site/` is committed to the repo. Do not edit it by hand.
+- Git: pull before starting, commit to `main`, and write a short message saying what changed. Commit under your own name.
+- After launch: submit `https://texaslightcrew.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools, test one quote per market, and point each Google Business Profile at its area page.
 
-### Content gaps to discuss with Jeremy (don't build until decided)
-These came out of the AEO/AI-search review. Each needs a business decision or facts from Jeremy first.
-- **Pricing:** "How much does Christmas light installation cost?" is the most-asked question. The site explains supply cost vs. labor cost but gives no numbers. Decide whether to publish a typical range, a "starting at" price, or a list of what drives the price.
-- **Permanent lighting:** the homepage mentions permanent holiday lighting in one sentence and there is no page for it. If Texas Light Crew sells it, it needs its own page.
-- **Combined FAQ:** key facts are scattered across pages (October 15 discount, when lights come down, customers own their lights, 3-year warranty, 48-hour response, HOA rules, insurance). Decide where a single answer-first FAQ goes (homepage, Services, or its own page) and confirm each answer.
-- **Projects captions:** `/projects/` has about 400 words. Add a short caption per photo (city and light type)? Needs the city for each photo.
+## Contact details
+- Phone 979-436-4278 (College Station), (512) 240-9890 (Austin area), (254) 218-5690 (Temple). Address: 12850 Old Wellborn Rd, College Station, TX 77845.
+- Email and phone differ by page. Each page sets its own under `contact:` in front matter and in its structured data. Do not move them into one shared file.
+- Stats are in `src/_data/stats.json` only.
+- Do not label commercial lighting "Austin Commercial Lighting" on pages; it is not only for Austin. (`Austin Commercial` is an internal market key.)
 
-### Structured data model (2026-12-19)
-- The homepage defines the company once: `Organization` with `@id` `https://texaslightcrew.com/#organization` (plus `WebSite` and `Service`). Never add `Review` or `AggregateRating` markup unless Jeremy asks.
-- Each of the five area pages defines its own `LocalBusiness` node, `@id` `<page URL>#location`, with `parentOrganization` pointing at `#organization`, that page's own phone, email, `areaServed`, `image` and `hasMap` (Google profile). Its `Service` node's `provider` points at that `#location`. Per-location contact details stay in each page's JSON-LD and front matter, not in a shared data file.
-- Pages that aren't about one area (About, Contact, Services, Projects, Options, Commercial) just reference `#organization`. The Contact page also defines a small `Organization` node holding the `contactPoint` list.
-- Keep each page's `areaServed` in step with the cities its visible text names. FAQ sections (BCS, Georgetown, Leander, Temple, Waco) must match their `FAQPage` JSON-LD word for word.
-- Homepage images are WebP in `src/images/home/` (shared with the area and commercial pages). Keep existing `width`/`height` attributes; the CSS crops to them.
-
-### Still open
-- Old live URLs with no page on the new site: `/professional-christmas-light-installation-in-college-station-tx/` redirects to the BCS page and `/free-quote/` to `/contact-us/` (added 2026-12-19, in `redirects.json` and `_redirects`; Jeremy can change the targets). (`/privacy/` and `/terms/`: decided to drop the links, see Structure.)
-- Header check: the new "Light Options" item makes the desktop nav seven items. `main.css` tightens its spacing from 900 to 1179px, but nobody has looked at it in a browser at those widths. Check before launch.
-- After launch, point each Google Business Profile's website link at its own area page.
-
-### Questions to ask the owner
-- **Opening hours:** the old homepage markup said Mon-Sat 8:00-18:00, but nobody has confirmed it. It was removed from the structured data (2026-12-19). If confirmed for each location and the Google profiles, add `openingHoursSpecification` to the `#location` nodes and show the hours on the contact page.
-- **Street address per Google profile:** Jeremy says some profiles are service-area only, but not which. Only the Bryan/College Station `#location` node has the College Station street address; the Waco, Temple, Leander and Georgetown nodes have `areaServed` only. The pages still show the College Station address in their contact sections. Confirm each profile and adjust the nodes and visible text to match.
-
-## Secrets
-Never put passwords, API keys or tokens in this file or the repo.
-
-## Area pages (built 2026-12-19)
-All five live area URLs now have source files in `src/` (`professional-christmas-light-installation-in-<area>-tx.njk`): bryan-college-station, georgetown-round-rock-pflugerville, leander, temple, waco. Each follows its live page's sections and text.
-- Shared residential photos are in `src/images/residential/`; Temple photos are in `src/images/temple/`.
-- Phone and email follow each live page: BCS 979-436-4278 / bcssales; Waco 979-436-4278 / wacosales; Leander (512) 240-9890 / leandersales; Georgetown (512) 240-9890 / austinsales; Temple (254) 218-5690 / templesales. The College Station address appears on every page.
-- The quote modal has a Temple / Belton / Salado option (Jobber hub from the live Temple page). The header dropdown and footer list all five areas; header links set `aria-current` on their own page.
-- Google profiles: Temple cid 4987667087936830806; Austin area (Georgetown, Leander) cid 11857068249179463307; Waco and BCS share one profile, cid 8322766863929716250 (confirmed by Jeremy).
-- `src/images/residential/novosad-brighter-scaled.jpg` is unused (pages use `novosad-brighter-1200.webp`); Jeremy chose to keep it.
+## Open questions for the owner
+Do not build or publish these until the owner answers.
+- Pricing: publish a range, a "starting at" price, or what drives the price?
+- Permanent lighting: is it sold? If so it needs its own page.
+- One combined FAQ page or section?
+- Opening hours for each location (none are published).
+- Which Google Business Profiles are service-area only (affects which pages show a street address in structured data).
+- Customer retention: the site says 96%; the WordPress site said 90%. Which is right?
+- Photo captions with city and light type on the Projects page.
+- Desktop navigation between 900px and 1179px has not been checked in a browser.
